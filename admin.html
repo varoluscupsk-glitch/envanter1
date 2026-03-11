@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Paneli – Psikolojik Değerlendirme</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F7F3EE; --warm-white:#FDFAF7; --sage:#7B9E87; --sage-dark:#5A7D68;
+  --sage-light:#A8C4B0; --terracotta:#C17F5A; --charcoal:#2C3E35;
+  --mid-gray:#8A9B94; --light-gray:#E8EDE9; --border:#D4DDD6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);min-height:100vh;}
+.header{background:var(--charcoal);padding:18px 40px;display:flex;align-items:center;justify-content:space-between;}
+.header h1{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.25rem;}
+.header p{color:var(--sage-light);font-size:.78rem;}
+.container{max-width:1000px;margin:0 auto;padding:36px 20px 80px;}
+
+/* LOGIN */
+.login-box{background:var(--warm-white);border:1.5px solid var(--border);border-radius:18px;padding:40px;max-width:400px;margin:80px auto;text-align:center;}
+.login-box h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px;}
+.login-box p{color:var(--mid-gray);font-size:.85rem;margin-bottom:28px;}
+.login-box input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.95rem;margin-bottom:12px;outline:none;}
+.login-box input:focus{border-color:var(--sage);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 28px;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.btn-primary{background:var(--charcoal);color:var(--cream);width:100%;}
+.btn-primary:hover{background:var(--sage-dark);}
+.btn-secondary{background:transparent;color:var(--mid-gray);border:1.5px solid var(--border);padding:9px 18px;font-size:.82rem;}
+.btn-secondary:hover{border-color:var(--sage);color:var(--sage-dark);}
+.alert-error{background:#FFE8E8;border:1px solid #F5B5B5;color:#C03030;padding:10px 14px;border-radius:8px;font-size:.82rem;margin-top:10px;display:none;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px;}
+.stat-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:14px;padding:20px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--sage-dark);}
+.stat-lbl{font-size:.75rem;color:var(--mid-gray);margin-top:4px;}
+
+/* FILTER BAR */
+.filter-bar{background:var(--warm-white);border:1.5px solid var(--border);border-radius:13px;padding:16px 20px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.filter-bar input{flex:1;min-width:160px;padding:10px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;background:var(--cream);}
+.filter-bar input:focus{border-color:var(--sage);}
+
+/* SESSION CARDS */
+.session-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:16px;margin-bottom:14px;overflow:hidden;}
+.session-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;gap:10px;flex-wrap:wrap;}
+.session-header:hover{background:#F3F7F4;}
+.session-date{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;}
+.session-meta{font-size:.77rem;color:var(--mid-gray);margin-top:2px;}
+.session-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.session-pill{font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--light-gray);color:var(--charcoal);}
+.chip-bdi{background:#DDEAF8;color:#2A5A8A;}
+.chip-bai{background:#F8DDEE;color:#8A2A5A;}
+.chip-ysq{background:#E8F4EE;color:#2A6A4A;}
+.chip-smo{background:#F8EDDD;color:#8A5A2A;}
+.chip-ctq{background:#EDE8F8;color:#5A3A8A;}
+.chip-scs{background:#FDE8EE;color:#8A3A50;}
+.chip-rse{background:#E8F4F8;color:#2A5A6A;}
+.chip-ders{background:#EAEAF8;color:#3A4A8A;}
+.session-toggle{font-size:.78rem;color:var(--sage);font-weight:600;white-space:nowrap;}
+.session-body{display:none;padding:0 20px 20px;border-top:1px solid var(--light-gray);}
+.session-body.open{display:block;}
+
+.mini-bar{height:5px;border-radius:3px;background:var(--light-gray);width:100px;overflow:hidden;display:inline-block;}
+.mini-bar-fill{height:100%;border-radius:3px;}
+.score-display{display:flex;align-items:center;gap:18px;margin-bottom:14px;flex-wrap:wrap;}
+.score-circle{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
+.s-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.s-table th{text-align:left;padding:7px 10px;background:var(--cream);color:var(--mid-gray);font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--border);}
+.s-table td{padding:9px 10px;border-bottom:1px solid var(--light-gray);vertical-align:middle;}
+.s-table tr:last-child td{border-bottom:none;}
+
+.empty-state{text-align:center;padding:48px 20px;color:var(--mid-gray);}
+.empty-state .es-icon{font-size:2.5rem;margin-bottom:14px;}
+.loading{text-align:center;padding:48px;color:var(--mid-gray);font-size:.9rem;}
+
+@media(max-width:600px){
+  .header{padding:14px 18px;}
+  .container{padding:20px 14px 60px;}
+  .session-header{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Admin Paneli</h1>
+    <p>Psikolojik Değerlendirme Envanteri – Danışan Sonuçları</p>
+  </div>
+  <div id="headerRight"></div>
+</div>
+
+<div class="container">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginBox" class="login-box">
+    <h2>🔒 Giriş</h2>
+    <p>Bu panel yalnızca danışman erişimine açıktır.</p>
+    <input type="password" id="adminPass" placeholder="Şifre" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn btn-primary" onclick="login()">Giriş Yap</button>
+    <div class="alert-error" id="loginError">Hatalı şifre. Lütfen tekrar deneyin.</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none">
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="filter-bar">
+      <input type="text" id="filterName" placeholder="İsme göre ara..." oninput="renderSessions()">
+      <input type="date" id="filterDate" oninput="renderSessions()">
+      <button class="btn-secondary btn" onclick="clearFilters()">Temizle</button>
+      <button class="btn-secondary btn" onclick="exportCSV()">📥 CSV İndir</button>
+    </div>
+
+    <div id="sessionList"></div>
+  </div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAsm8P4kvdy8mKVFCNLS00FH8ZgWlMTfw4",
+  authDomain: "envanter-2282b.firebaseapp.com",
+  projectId: "envanter-2282b",
+  storageBucket: "envanter-2282b.firebasestorage.app",
+  messagingSenderId: "443723584657",
+  appId: "1:443723584657:web:1e205520063fcb6ecd9b30"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+
+// Basit şifre koruması — değiştirmek isterseniz buradan
+const ADMIN_PASSWORD = 'psikolog2024';
+
+let allSessions = [];
+
+window.login = function() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === ADMIN_PASSWORD) {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    document.getElementById('headerRight').innerHTML = `<button onclick="logout()" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#F7F3EE;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;">Çıkış</button>`;
+    loadSessions();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+window.logout = function() {
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('adminPass').value = '';
+  document.getElementById('headerRight').innerHTML = '';
+}
+
+async function loadSessions() {
+  document.getElementById('sessionList').innerHTML = '<div class="loading">⏳ Yükleniyor...</div>';
+  try {
+    const q = query(collection(db, 'sonuclar'), orderBy('kaydedilme', 'desc'));
+    const snap = await getDocs(q);
+    allSessions = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    renderStats();
+    renderSessions();
+  } catch(e) {
+    document.getElementById('sessionList').innerHTML = `<div class="empty-state"><div class="es-icon">⚠️</div><p>Veriler yüklenemedi: ${e.message}</p></div>`;
+  }
+}
+
+function renderStats() {
+  const total = allSessions.length;
+  const uniqueNames = new Set(allSessions.map(s=>s.name)).size;
+  const today = new Date().toLocaleDateString('tr-TR');
+  const todayCount = allSessions.filter(s=>s.date===today).length;
+  const avgBDI = allSessions.filter(s=>s.scores?.bdi).map(s=>s.scores.bdi.total);
+  const avgBDIval = avgBDI.length ? (avgBDI.reduce((a,b)=>a+b,0)/avgBDI.length).toFixed(1) : '—';
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-lbl">Toplam Oturum</div></div>
+    <div class="stat-card"><div class="stat-num">${uniqueNames}</div><div class="stat-lbl">Tekil Danışan</div></div>
+    <div class="stat-card"><div class="stat-num">${todayCount}</div><div class="stat-lbl">Bugünkü Oturum</div></div>
+    <div class="stat-card"><div class="stat-num">${avgBDIval}</div><div class="stat-lbl">Ort. BDI Puanı</div></div>
+  `;
+}
+
+window.renderSessions = function() {
+  const nameFilter = (document.getElementById('filterName')?.value||'').toLowerCase().trim();
+  const dateFilter = document.getElementById('filterDate')?.value || '';
+
+  let filtered = allSessions;
+  if (nameFilter) filtered = filtered.filter(s=>s.name&&s.name.toLowerCase().includes(nameFilter));
+  if (dateFilter) {
+    const fd = new Date(dateFilter).toLocaleDateString('tr-TR');
+    filtered = filtered.filter(s=>s.date===fd);
+  }
+
+  if (!filtered.length) {
+    document.getElementById('sessionList').innerHTML = `<div class="empty-state"><div class="es-icon">📭</div><p>Kayıt bulunamadı.</p></div>`;
+    return;
+  }
+
+  document.getElementById('sessionList').innerHTML = filtered.map(s => buildCard(s)).join('');
+}
+
+window.clearFilters = function() {
+  document.getElementById('filterName').value = '';
+  document.getElementById('filterDate').value = '';
+  renderSessions();
+}
+
+function buildCard(s) {
+  let pills = '';
+  if(s.scores?.bdi) pills += `<span class="session-pill chip-bdi">BDI: ${s.scores.bdi.total} (${s.scores.bdi.sev})</span>`;
+  if(s.scores?.bai) pills += `<span class="session-pill chip-bai">BAI: ${s.scores.bai.total} (${s.scores.bai.sev})</span>`;
+  if(s.scores?.ysq) pills += `<span class="session-pill chip-ysq">YSQ ✓</span>`;
+  if(s.scores?.smo) pills += `<span class="session-pill chip-smo">SMÖ ✓</span>`;
+  if(s.scores?.ctq) pills += `<span class="session-pill chip-ctq">CTQ ✓</span>`;
+  if(s.scores?.scs) pills += `<span class="session-pill chip-scs">SCS: ${s.scores.scs.total}/5</span>`;
+  if(s.scores?.rse) pills += `<span class="session-pill chip-rse">RSE: ${s.scores.rse.total}/40</span>`;
+  if(s.scores?.ders) pills += `<span class="session-pill chip-ders">DERS: ${s.scores.ders.total}</span>`;
+
+  let body = '';
+
+  if(s.scores?.bdi){
+    const r=s.scores.bdi; const pct=(r.total/r.max*100).toFixed(0);
+    const color=r.sev==='Minimal'?'#3A9A5A':r.sev==='Hafif'?'#B07520':r.sev==='Orta'?'#C05020':'#B02020';
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">😔 Beck Depresyon Ölçeği</strong>
+      <div class="score-display" style="margin-top:8px">
+        <div class="score-circle" style="width:56px;height:56px;background:${color}20;border:2.5px solid ${color};color:${color}">
+          <span style="font-size:1.2rem;font-weight:700">${r.total}</span><span style="font-size:.58rem">/63</span>
+        </div>
+        <div style="flex:1"><div style="background:var(--light-gray);border-radius:8px;height:8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${color};border-radius:8px"></div></div>
+        <div style="color:${color};font-weight:600;font-size:.82rem;margin-top:4px">${r.sev} Depresyon</div></div>
+      </div></div>`;
+  }
+  if(s.scores?.bai){
+    const r=s.scores.bai; const pct=(r.total/r.max*100).toFixed(0);
+    const color=r.sev==='Minimal'?'#3A9A5A':r.sev==='Hafif'?'#B07520':r.sev==='Orta'?'#C05020':'#B02020';
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">😰 Beck Anksiyete Ölçeği</strong>
+      <div class="score-display" style="margin-top:8px">
+        <div class="score-circle" style="width:56px;height:56px;background:${color}20;border:2.5px solid ${color};color:${color}">
+          <span style="font-size:1.2rem;font-weight:700">${r.total}</span><span style="font-size:.58rem">/63</span>
+        </div>
+        <div style="flex:1"><div style="background:var(--light-gray);border-radius:8px;height:8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${color};border-radius:8px"></div></div>
+        <div style="color:${color};font-weight:600;font-size:.82rem;margin-top:4px">${r.sev} Anksiyete</div></div>
+      </div></div>`;
+  }
+  if(s.scores?.ysq){
+    const schemas=s.scores.ysq.schemas||[];
+    const rows=schemas.map(sc=>{
+      const pct=((sc.avg-1)/5*100).toFixed(0);
+      const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+      return `<tr><td>${sc.name}</td><td>${sc.avg.toFixed(1)}</td>
+        <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${sc.color||'#7B9E87'}"></div></div></td>
+        <td style="color:${lc};font-weight:600;font-size:.75rem">${pct>66?'Yüksek':pct>33?'Orta':'Düşük'}</td></tr>`;
+    }).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🧩 Young Şema Ölçeği</strong>
+      <div style="font-size:.75rem;color:var(--mid-gray);margin:6px 0 10px">En yüksek 5: ${(s.scores.ysq.top5||[]).join(' • ')}</div>
+      <table class="s-table"><thead><tr><th>Şema</th><th>Ort.</th><th>Düzey</th><th>Değ.</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if(s.scores?.smo){
+    const modes=s.scores.smo.modes||[];
+    const rows=modes.map(m=>{
+      const pct=((m.avg-1)/5*100).toFixed(0);
+      const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+      return `<tr><td>${m.name}</td><td>${m.avg.toFixed(1)}</td>
+        <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${m.color||'#7B9E87'}"></div></div></td>
+        <td style="color:${lc};font-weight:600;font-size:.75rem">${pct>66?'Yüksek':pct>33?'Orta':'Düşük'}</td></tr>`;
+    }).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🔄 Şema Mod Ölçeği</strong>
+      <div style="font-size:.75rem;color:var(--mid-gray);margin:6px 0 10px">En baskın 5: ${(s.scores.smo.top5||[]).join(' • ')}</div>
+      <table class="s-table"><thead><tr><th>Mod</th><th>Ort.</th><th>Düzey</th><th>Değ.</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if(s.scores?.ctq){
+    const rows=(s.scores.ctq.subs||[]).map(sub=>{
+      const pct=((sub.avg-1)/4*100).toFixed(0);
+      const lv=sub.avg<=1.5?'Minimal':sub.avg<=2.5?'Hafif-Orta':sub.avg<=3.5?'Orta-Şiddetli':'Şiddetli';
+      const lc=sub.avg<=1.5?'#3A9A5A':sub.avg<=2.5?'#B07520':sub.avg<=3.5?'#C05020':'#B02020';
+      return `<tr><td>${sub.name}</td><td>${sub.sum}</td>
+        <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${sub.color||'#7A5A9A'}"></div></div></td>
+        <td style="color:${lc};font-weight:600;font-size:.75rem">${lv}</td></tr>`;
+    }).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🧒 CTQ</strong>
+      <table class="s-table"><thead><tr><th>Alt Ölçek</th><th>Puan</th><th>Düzey</th><th>Değ.</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if(s.scores?.scs){
+    const r=s.scores.scs; const lc=r.lv==='Yüksek'?'#3A9A5A':r.lv==='Orta'?'#B07520':'#C05020';
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">🤍 Öz-Şefkat: </strong>
+      <span style="color:${lc};font-weight:600">${r.total}/5 — ${r.lv}</span></div>`;
+  }
+  if(s.scores?.rse){
+    const r=s.scores.rse; const lc=r.lv==='Yüksek'?'#3A9A5A':r.lv==='Orta'?'#B07520':'#C05020';
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">🪞 Öz-Saygı: </strong>
+      <span style="color:${lc};font-weight:600">${r.total}/40 — ${r.lv}</span></div>`;
+  }
+  if(s.scores?.ders){
+    const r=s.scores.ders; const lc=r.lv==='Düşük'?'#3A9A5A':r.lv==='Orta'?'#B07520':'#C05020';
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">🌊 DERS: </strong>
+      <span style="color:${lc};font-weight:600">${r.total}/180 — ${r.lv} Güçlük</span></div>`;
+  }
+
+  return `<div class="session-card">
+    <div class="session-header" onclick="toggleCard('cb_${s.id}',this)">
+      <div>
+        <div class="session-date">${s.date}</div>
+        <div class="session-meta">${s.name||'—'}${s.age?' • '+s.age+' yaş':''}</div>
+      </div>
+      <div class="session-pills">${pills}</div>
+      <span class="session-toggle">▼ Göster</span>
+    </div>
+    <div class="session-body" id="cb_${s.id}">${body}</div>
+  </div>`;
+}
+
+window.toggleCard = function(bodyId, headerEl) {
+  const body = document.getElementById(bodyId);
+  const toggle = headerEl.querySelector('.session-toggle');
+  if (!body) return;
+  const isOpen = body.classList.toggle('open');
+  toggle.textContent = isOpen ? '▲ Gizle' : '▼ Göster';
+}
+
+window.exportCSV = function() {
+  if (!allSessions.length) return;
+  let csv = 'Tarih,İsim,Yaş,BDI,BDI Şiddet,BAI,BAI Şiddet,SCS,RSE,DERS\n';
+  allSessions.forEach(s => {
+    csv += [
+      s.date||'',
+      s.name||'',
+      s.age||'',
+      s.scores?.bdi?.total??'',
+      s.scores?.bdi?.sev??'',
+      s.scores?.bai?.total??'',
+      s.scores?.bai?.sev??'',
+      s.scores?.scs?.total??'',
+      s.scores?.rse?.total??'',
+      s.scores?.ders?.total??''
+    ].map(v=>`"${v}"`).join(',') + '\n';
+  });
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `danisan-sonuclari-${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psikolojik Değerlendirme Envanteri</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F7F3EE; --warm-white:#FDFAF7; --sage:#7B9E87; --sage-dark:#5A7D68;
+  --sage-light:#A8C4B0; --terracotta:#C17F5A; --terracotta-light:#E8C4A8;
+  --charcoal:#2C3E35; --mid-gray:#8A9B94; --light-gray:#E8EDE9;
+  --border:#D4DDD6; --shadow:rgba(44,62,53,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);min-height:100vh;}
+
+/* HEADER */
+.header{background:var(--charcoal);padding:18px 40px;display:flex;align-items:center;justify-content:space-between;}
+.header h1{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.25rem;font-weight:600;}
+.header p{color:var(--sage-light);font-size:0.78rem;}
+
+/* CONTAINER */
+.container{max-width:860px;margin:0 auto;padding:36px 20px 80px;}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:28px;}
+.progress-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--mid-gray);margin-bottom:8px;}
+.progress-bar-wrap{background:var(--light-gray);border-radius:20px;height:6px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--sage),var(--terracotta));border-radius:20px;transition:width .5s ease;width:0%;}
+
+/* SCREENS */
+.screen{display:none;} .screen.active{display:block;}
+
+/* WELCOME */
+.welcome-hero{text-align:center;padding:50px 20px 36px;}
+.welcome-icon{width:68px;height:68px;background:var(--sage);border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;}
+.welcome-hero h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:14px;line-height:1.3;}
+.welcome-hero p{font-size:.95rem;color:var(--mid-gray);max-width:500px;margin:0 auto 36px;line-height:1.7;}
+
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:32px;}
+.inventory-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:all .2s;}
+.inventory-card:hover{border-color:var(--sage);box-shadow:0 4px 18px var(--shadow);transform:translateY(-2px);}
+.inventory-card.selected{border-color:var(--sage);background:#EEF4F0;}
+.inventory-card .card-icon{font-size:1.7rem;margin-bottom:7px;}
+.inventory-card h3{font-size:.82rem;font-weight:600;margin-bottom:3px;}
+.inventory-card p{font-size:.7rem;color:var(--mid-gray);}
+
+/* FORMS */
+.info-form{background:var(--warm-white);border:1.5px solid var(--border);border-radius:18px;padding:28px;margin-bottom:16px;}
+.info-form h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:20px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:.75rem;font-weight:600;color:var(--mid-gray);text-transform:uppercase;letter-spacing:.5px;}
+.form-group input{padding:11px 15px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color .2s;}
+.form-group input:focus{border-color:var(--sage);}
+
+/* KVKK */
+.kvkk-box{background:#F0F4F1;border:1.5px solid var(--border);border-radius:13px;padding:18px 20px;margin-top:14px;}
+.kvkk-box h4{font-size:.78rem;font-weight:700;color:var(--charcoal);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px;}
+.kvkk-text{font-size:.75rem;color:var(--mid-gray);line-height:1.7;margin-bottom:12px;max-height:110px;overflow-y:auto;padding-right:4px;}
+.kvkk-check-row{display:flex;align-items:flex-start;gap:9px;cursor:pointer;}
+.kvkk-check-row input[type="checkbox"]{width:17px;height:17px;accent-color:var(--sage);flex-shrink:0;margin-top:2px;cursor:pointer;}
+.kvkk-check-row span{font-size:.8rem;font-weight:600;color:var(--charcoal);line-height:1.5;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 28px;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.btn-primary{background:var(--charcoal);color:var(--cream);}
+.btn-primary:hover{background:var(--sage-dark);transform:translateY(-1px);}
+.btn-secondary{background:transparent;color:var(--mid-gray);border:1.5px solid var(--border);}
+.btn-secondary:hover{border-color:var(--sage);color:var(--sage-dark);}
+.btn-success{background:var(--sage);color:#fff;}
+.btn-success:hover{background:var(--sage-dark);}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+
+/* ALERTS */
+.alert-msg{display:none;border-radius:9px;padding:11px 16px;font-size:.83rem;text-align:center;margin-top:12px;}
+.alert-msg.show{display:block;}
+.alert-error{background:#FFE8E8;border:1px solid #F5B5B5;color:#C03030;}
+.alert-success{background:#D4EDE0;border:1px solid #7BC4A0;color:#2A7A4A;}
+
+/* INVENTORY SCREEN */
+.inv-header{background:var(--warm-white);border:1.5px solid var(--border);border-radius:14px;padding:20px 24px;margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+.inv-badge{width:46px;height:46px;border-radius:11px;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;}
+.inv-header h2{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:3px;}
+.inv-header p{font-size:.79rem;color:var(--mid-gray);}
+
+.instructions-box{background:#EEF4F0;border-left:4px solid var(--sage);border-radius:0 11px 11px 0;padding:14px 18px;margin-bottom:22px;font-size:.86rem;line-height:1.7;}
+
+.scale-labels-box{background:var(--warm-white);border:1.5px solid var(--border);border-radius:11px;padding:14px;margin-bottom:20px;font-size:.8rem;}
+.scale-labels-box h4{font-size:.72rem;color:var(--mid-gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.scale-item{display:flex;gap:9px;align-items:center;margin-bottom:4px;}
+.scale-num{width:26px;height:26px;background:var(--cream);border:1.5px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;}
+
+/* QUESTION CARDS */
+.q-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;transition:border-color .2s;}
+.q-card.answered{border-color:var(--sage-light);}
+.q-card.missing{border-color:#E05050 !important;}
+.q-num{display:inline-block;background:var(--charcoal);color:var(--cream);font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:18px;margin-bottom:10px;letter-spacing:.5px;}
+.q-text{font-size:.92rem;line-height:1.65;margin-bottom:18px;}
+
+/* BECK OPTIONS */
+.beck-options{display:flex;flex-direction:column;gap:7px;}
+.beck-opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;transition:all .15s;background:var(--cream);}
+.beck-opt:hover{border-color:var(--sage);background:#EEF4F0;}
+.beck-opt.selected{border-color:var(--sage);background:var(--sage);color:#fff;}
+.beck-opt .os{font-weight:700;font-size:.95rem;min-width:18px;flex-shrink:0;}
+.beck-opt .ot{font-size:.86rem;line-height:1.5;}
+
+/* SCHEMA / MODE OPTIONS (1-6) */
+.schema-options{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;}
+.s-opt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 3px;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;transition:all .15s;background:var(--cream);text-align:center;}
+.s-opt:hover{border-color:var(--sage);background:#EEF4F0;}
+.s-opt.selected{border-color:var(--sage);background:var(--sage);color:#fff;}
+.s-opt .sv{font-weight:700;font-size:.95rem;}
+.s-opt .sl{font-size:.58rem;line-height:1.2;color:inherit;}
+
+/* BAI OPTIONS (row) */
+.bai-options{display:flex;gap:7px;flex-wrap:wrap;}
+.bai-opt{display:flex;align-items:center;gap:5px;padding:7px 12px;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;transition:all .15s;font-size:.79rem;background:var(--cream);}
+.bai-opt:hover{border-color:var(--sage);background:#EEF4F0;}
+.bai-opt.selected{border-color:var(--sage);background:var(--sage);color:#fff;}
+.bai-opt .bv{font-weight:700;}
+
+/* STEP NAV */
+.step-nav{display:flex;align-items:center;justify-content:space-between;background:var(--warm-white);border:1.5px solid var(--border);border-radius:13px;padding:14px 22px;margin-top:20px;}
+.step-info{font-size:.8rem;color:var(--mid-gray);}
+.step-info span{color:var(--charcoal);font-weight:600;}
+
+/* RESULTS SCREEN */
+.results-hero{text-align:center;padding:36px 20px 18px;}
+.results-hero h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:8px;}
+.results-hero p{color:var(--mid-gray);font-size:.87rem;}
+
+.result-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:18px;padding:26px;margin-bottom:18px;}
+.result-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.r-badge{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;padding:3px 11px;border-radius:18px;margin-left:auto;}
+.b-minimal{background:#D4EDE0;color:#2A7A4A;}
+.b-mild{background:#FFF0D4;color:#B07520;}
+.b-moderate{background:#FFE0C8;color:#C05020;}
+.b-severe{background:#FFD4D4;color:#B02020;}
+
+.score-display{display:flex;align-items:center;gap:18px;margin-bottom:14px;flex-wrap:wrap;}
+.score-circle{width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
+.sc-num{font-size:1.5rem;line-height:1;}
+.sc-lbl{font-size:.58rem;opacity:.8;}
+.score-bar-wrap{flex:1;min-width:180px;}
+.sbt{background:var(--light-gray);border-radius:8px;height:9px;overflow:hidden;margin-bottom:5px;}
+.sbf{height:100%;border-radius:8px;transition:width 1s ease;}
+.s-sev{font-size:.83rem;font-weight:600;}
+.s-range{font-size:.75rem;color:var(--mid-gray);margin-top:2px;}
+
+/* SCHEMA TABLE */
+.s-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.s-table th{text-align:left;padding:7px 10px;background:var(--cream);color:var(--mid-gray);font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--border);}
+.s-table td{padding:9px 10px;border-bottom:1px solid var(--light-gray);vertical-align:middle;}
+.s-table tr:last-child td{border-bottom:none;}
+.mini-bar{height:5px;border-radius:3px;background:var(--light-gray);width:100px;overflow:hidden;display:inline-block;}
+.mini-bar-fill{height:100%;border-radius:3px;}
+
+/* EMAIL SECTION */
+.email-section{background:var(--warm-white);border:1.5px solid var(--border);border-radius:18px;padding:26px;margin-top:20px;text-align:center;}
+.email-section h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:7px;}
+.email-section p{color:var(--mid-gray);font-size:.83rem;margin-bottom:18px;}
+.email-row{display:flex;gap:9px;max-width:420px;margin:0 auto;}
+.email-row input{flex:1;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;background:var(--cream);}
+.email-row input:focus{border-color:var(--sage);}
+.notice-box{background:#FFF8F0;border:1px solid var(--terracotta-light);border-radius:11px;padding:12px 16px;font-size:.77rem;color:var(--charcoal);margin-top:14px;line-height:1.6;text-align:left;}
+
+/* NEXT INVENTORY BANNER */
+.next-inv-banner{background:linear-gradient(135deg,var(--sage),var(--sage-dark));border-radius:16px;padding:22px 26px;margin-top:20px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.next-inv-banner h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:4px;}
+.next-inv-banner p{font-size:.8rem;opacity:.85;}
+.btn-white{background:#fff;color:var(--sage-dark);font-weight:700;}
+.btn-white:hover{background:var(--cream);}
+
+/* ── HISTORY SCREEN ── */
+.history-hero{text-align:center;padding:40px 20px 20px;}
+.history-hero h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:8px;}
+.history-hero p{color:var(--mid-gray);font-size:.87rem;margin-bottom:6px;}
+
+.session-card{background:var(--warm-white);border:1.5px solid var(--border);border-radius:16px;margin-bottom:14px;overflow:hidden;}
+.session-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;gap:10px;flex-wrap:wrap;}
+.session-header:hover{background:#F3F7F4;}
+.session-date{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;}
+.session-meta{font-size:.77rem;color:var(--mid-gray);margin-top:2px;}
+.session-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.session-pill{font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--light-gray);color:var(--charcoal);}
+.session-toggle{font-size:.78rem;color:var(--sage);font-weight:600;white-space:nowrap;}
+.session-body{display:none;padding:0 20px 20px;border-top:1px solid var(--light-gray);}
+.session-body.open{display:block;}
+
+/* comparison table */
+.compare-section{margin-top:20px;}
+.compare-section h3{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:14px;color:var(--charcoal);}
+.compare-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.compare-table th{text-align:left;padding:7px 10px;background:var(--cream);color:var(--mid-gray);font-size:.7rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--border);}
+.compare-table td{padding:9px 10px;border-bottom:1px solid var(--light-gray);vertical-align:middle;}
+.compare-table tr:last-child td{border-bottom:none;}
+.delta-up{color:#3A9A5A;font-weight:700;}   /* score went DOWN = better for BDI/BAI */
+.delta-down{color:#C05020;font-weight:700;} /* score went UP = worse */
+.delta-neutral{color:var(--mid-gray);}
+.trend-bar-wrap{display:flex;align-items:center;gap:8px;}
+.trend-dots{display:flex;align-items:flex-end;gap:4px;height:32px;}
+.trend-dot{width:10px;border-radius:3px 3px 0 0;background:var(--sage);transition:height .4s;}
+
+/* history nav button in header */
+.header-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;transition:background .2s;}
+.header-btn:hover{background:rgba(255,255,255,.22);}
+
+/* empty state */
+.empty-state{text-align:center;padding:48px 20px;color:var(--mid-gray);}
+.empty-state .es-icon{font-size:2.5rem;margin-bottom:14px;}
+.empty-state p{font-size:.9rem;line-height:1.7;}
+
+/* mini score chips in session header */
+.chip-bdi{background:#DDEAF8;color:#2A5A8A;}
+.chip-bai{background:#F8DDEE;color:#8A2A5A;}
+.chip-ysq{background:#E8F4EE;color:#2A6A4A;}
+.chip-smo{background:#F8EDDD;color:#8A5A2A;}
+.chip-ctq{background:#EDE8F8;color:#5A3A8A;}
+.chip-scs{background:#FDE8EE;color:#8A3A50;}
+.chip-rse{background:#E8F4F8;color:#2A5A6A;}
+.chip-ders{background:#EAEAF8;color:#3A4A8A;}
+
+@media(max-width:600px){
+  .header{padding:14px 18px;}
+  .container{padding:20px 14px 60px;}
+  .form-row{grid-template-columns:1fr;}
+  .schema-options{grid-template-columns:repeat(3,1fr);}
+  .email-row{flex-direction:column;}
+  .score-display{flex-direction:column;align-items:flex-start;}
+  .welcome-hero h2{font-size:1.5rem;}
+  .next-inv-banner{flex-direction:column;}
+  .session-header{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Psikolojik Değerlendirme Envanteri</h1>
+    <p>Klinik değerlendirme aracı</p>
+  </div>
+  <button class="header-btn" onclick="showHistoryScreen()">📊 Geçmiş Sonuçlar</button>
+</div>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div id="progressWrap" style="display:none" class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">Başlıyor...</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: WELCOME                                              -->
+  <!-- ============================================================ -->
+  <div class="screen active" id="screenWelcome">
+    <div class="welcome-hero">
+      <div class="welcome-icon">🧠</div>
+      <h2>Psikolojik Değerlendirme<br>Envanterlerine Hoş Geldiniz</h2>
+      <p>Bu uygulama, danışmanınızın sizi daha iyi anlaması için kullanılan bilimsel ölçme araçlarını içermektedir. Lütfen kendinize en uygun seçeneği dürüstçe işaretleyiniz.</p>
+    </div>
+
+    <div class="inventory-grid">
+      <div class="inventory-card" onclick="toggleInv(0,this)">
+        <div class="card-icon">😔</div>
+        <h3>Beck Depresyon Ölçeği</h3>
+        <p>21 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(1,this)">
+        <div class="card-icon">😰</div>
+        <h3>Beck Anksiyete Ölçeği</h3>
+        <p>21 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(2,this)">
+        <div class="card-icon">🧩</div>
+        <h3>Young Şema Ölçeği</h3>
+        <p>90 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(3,this)">
+        <div class="card-icon">🔄</div>
+        <h3>Şema Mod Ölçeği</h3>
+        <p>113 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(4,this)">
+        <div class="card-icon">🧒</div>
+        <h3>Çocukluk Çağı Travma Ölçeği</h3>
+        <p>28 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(5,this)">
+        <div class="card-icon">🤍</div>
+        <h3>Öz-Şefkat Ölçeği</h3>
+        <p>26 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(6,this)">
+        <div class="card-icon">🪞</div>
+        <h3>Rosenberg Öz-Saygı Ölçeği</h3>
+        <p>10 madde</p>
+      </div>
+      <div class="inventory-card" onclick="toggleInv(7,this)">
+        <div class="card-icon">🌊</div>
+        <h3>Duygu Düzenleme Güçlükleri Ölçeği</h3>
+        <p>36 madde</p>
+      </div>
+    </div>
+
+    <div class="info-form">
+      <h3>Kişisel Bilgiler</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Ad Soyad</label><input type="text" id="clientName" placeholder="Adınız ve soyadınız"></div>
+        <div class="form-group"><label>Tarih</label><input type="date" id="clientDate"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Yaş</label><input type="number" id="clientAge" placeholder="Yaşınız" min="14" max="99"></div>
+        <div class="form-group"><label>E-posta (isteğe bağlı)</label><input type="email" id="clientEmail" placeholder="ornek@eposta.com"></div>
+      </div>
+
+      <div class="kvkk-box">
+        <h4>🔒 KVKK Aydınlatma Metni</h4>
+        <div class="kvkk-text">
+          6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında kişisel verileriniz hakkında bilgilendirme yapılmaktadır.<br><br>
+          <strong>Veri Sorumlusu:</strong> Danışmanlık hizmetini aldığınız psikolog/terapist.<br><br>
+          <strong>Toplanan Veriler:</strong> Ad-soyad, yaş, e-posta adresi ve envanterlere verilen yanıtlar (psikolojik değerlendirme verileri).<br><br>
+          <strong>İşlenme Amacı:</strong> Psikolojik değerlendirme sonuçlarının hesaplanması ve danışmanlık sürecinin planlanması amacıyla kullanılacaktır.<br><br>
+          <strong>Verilerin Saklanması:</strong> Bu uygulama tamamen tarayıcınızda çalışmakta olup verileriniz hiçbir sunucuya gönderilmemektedir. Sonuçlar yalnızca sizin tercih ettiğiniz e-posta adresine iletilmektedir.<br><br>
+          <strong>Haklarınız:</strong> KVKK'nın 11. maddesi uyarınca kişisel verilerinize erişme, düzeltme, silme ve itiraz etme haklarına sahipsiniz.<br><br>
+          <strong>Özel Nitelikli Veri:</strong> Psikolojik değerlendirme verileri KVKK kapsamında özel nitelikli kişisel veri olup işlenmesi için açık rızanız alınmaktadır.
+        </div>
+        <label class="kvkk-check-row">
+          <input type="checkbox" id="kvkkConsent">
+          <span>KVKK Aydınlatma Metnini okudum, anladım ve kişisel verilerimin belirtilen amaçlarla işlenmesine <strong>açık rıza</strong> veriyorum.</span>
+        </label>
+        <div class="alert-msg alert-error" id="kvkkError">⚠ Devam edebilmek için KVKK metnini onaylamanız gerekmektedir.</div>
+      </div>
+    </div>
+
+    <div class="alert-msg alert-error" id="startError">Lütfen en az bir envanter seçin ve adınızı yazın.</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startInventories()">Envanterlere Başla →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: INVENTORY (dynamic)                                  -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screenInventory">
+    <div class="inv-header">
+      <div class="inv-badge" id="invBadge">😔</div>
+      <div>
+        <h2 id="invTitle">Beck Depresyon Ölçeği</h2>
+        <p id="invSubtitle">21 madde • Lütfen her soruyu yanıtlayın</p>
+      </div>
+    </div>
+    <div class="instructions-box" id="invInstructions"></div>
+    <div id="scaleLabels"></div>
+    <div id="questionsContainer"></div>
+    <div class="alert-msg alert-error" id="unansweredMsg">Lütfen tüm soruları yanıtladıktan sonra devam edin.</div>
+    <div class="step-nav">
+      <div class="step-info">Envanter <span id="stepCurrent">1</span> / <span id="stepTotal">1</span></div>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Devam Et →</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: SINGLE RESULT (shown after each inventory)           -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screenSingleResult">
+    <div class="results-hero">
+      <h2 id="srTitle">Sonuçlar</h2>
+      <p id="srSubtitle"></p>
+    </div>
+    <div id="srContent"></div>
+    <div id="srNextBanner"></div>
+    <div id="srEmailSection"></div>
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn btn-secondary" onclick="startOver()">← Ana Sayfaya Dön</button>
+      <button class="btn btn-primary" onclick="printResults()">🖨 Yazdır</button>
+    </div>
+    <div id="srRedirectNotice" style="display:none"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: ALL RESULTS (shown at the very end)                  -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screenAllResults">
+    <div class="results-hero">
+      <h2>Tüm Sonuçlar</h2>
+      <p id="allResultsName"></p>
+    </div>
+    <div id="allResultsContent"></div>
+    <div class="email-section">
+      <h3>📧 Sonuçları E-postanıza Gönderin</h3>
+      <p>Sonuçlarınızı danışmanınıza göndermek için aşağıdaki butona tıklayın.</p>
+      <div class="email-row">
+        <input type="email" id="sendEmailInput2" value="varoluscupsk@gmail.com" placeholder="E-posta adresiniz">
+        <button class="btn btn-success" onclick="sendEmail('sendEmailInput2','emailSuccess2','copySuccess2')">Gönder</button>
+      </div>
+      <div class="notice-box">📌 "Gönder" butonuna tıklandığında e-posta uygulamanız açılır ve sonuçlarınız hazır şekilde gelir. Açılmazsa <strong>"Metni Kopyala"</strong> butonunu kullanın.</div>
+      <div style="margin-top:10px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-secondary" onclick="copyResults('copySuccess2')">📋 Metni Kopyala</button>
+      </div>
+      <div class="alert-msg alert-success" id="emailSuccess2">✓ E-posta uygulamanız açıldı.</div>
+      <div class="alert-msg alert-success" id="copySuccess2">✓ Panoya kopyalandı!</div>
+    </div>
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn btn-secondary" onclick="startOver()">← Ana Sayfaya Dön</button>
+      <button class="btn btn-primary" onclick="printResults()">🖨 Yazdır</button>
+    </div>
+    <div id="allRedirectNotice" style="display:none"></div>
+  </div>
+  <div class="screen" id="screenHistory">
+    <div class="history-hero">
+      <h2>📊 Geçmiş Sonuçlar</h2>
+      <p id="historyClientInfo">Tüm oturumlarınızın sonuçları aşağıda listelenmektedir.</p>
+      <p style="font-size:.75rem;color:var(--mid-gray);margin-top:4px;">Sonuçlar bu cihazın tarayıcısında saklanmaktadır.</p>
+    </div>
+
+    <!-- Ad ile filtreleme -->
+    <div style="background:var(--warm-white);border:1.5px solid var(--border);border-radius:13px;padding:16px 20px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <input type="text" id="historyFilterName" placeholder="İsme göre filtrele..." oninput="renderHistory()"
+        style="flex:1;min-width:160px;padding:10px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;background:var(--cream);">
+      <button class="btn btn-secondary" style="padding:10px 18px;font-size:.82rem;" onclick="document.getElementById('historyFilterName').value='';renderHistory()">Temizle</button>
+      <button class="btn btn-secondary" style="padding:10px 18px;font-size:.82rem;" onclick="showCompareView()">📈 Karşılaştır</button>
+    </div>
+
+    <div id="historyList"></div>
+
+    <!-- Compare section (hidden by default) -->
+    <div id="compareSection" style="display:none"></div>
+
+    <div class="btn-row" style="margin-top:24px">
+      <button class="btn btn-secondary" onclick="showScreen('screenWelcome')">← Geri Dön</button>
+      <button class="btn btn-secondary" onclick="confirmClearHistory()" style="color:#C03030;border-color:#F5B5B5;">🗑 Geçmişi Temizle</button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script type="module">
+// =====================================================================
+// ██████╗  █████╗ ████████╗ █████╗
+// ██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗
+// ██║  ██║███████║   ██║   ███████║
+// ██║  ██║██╔══██║   ██║   ██╔══██║
+// ██████╔╝██║  ██║   ██║   ██║  ██║
+// ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝
+// =====================================================================
+
+// ---------- BDI ----------
+const BDI_Q = [
+  {t:"Üzüntü",o:["Kendimi üzgün hissetmiyorum.","Kendimi üzgün hissediyorum.","Her zaman üzgünüm ve bu duygudan kurtulamıyorum.","O kadar üzgün ve mutsuzum ki dayanamıyorum."]},
+  {t:"Karamsarlık",o:["Gelecekten umutsuz değilim.","Geleceğe karamsarlıkla bakıyorum.","Gelecekten beklentim yok.","Gelecek hakkında umutsuzum ve hiçbir şeyin düzelmeyeceğini düşünüyorum."]},
+  {t:"Başarısızlık Duygusu",o:["Kendimi başarısız görmüyorum.","Çevremdeki pek çok kişiden daha fazla başarısızlığım oldu.","Geçmişe baktığımda pek çok başarısızlık görüyorum.","Kendimi tamamen başarısız biri olarak görüyorum."]},
+  {t:"Doyumsuzluk",o:["Her şeyden eskisi kadar zevk alıyorum.","Her şeyden eskisi kadar zevk alamıyorum.","Artık hiçbir şeyden gerçek zevk alamıyorum.","Her şeyden sıkılıyorum, hiçbir şeyden zevk almıyorum."]},
+  {t:"Suçluluk",o:["Kendimi suçlu hissetmiyorum.","Kendimi zaman zaman suçlu hissediyorum.","Çoğunlukla kendimi suçlu hissediyorum.","Kendimi her zaman suçlu hissediyorum."]},
+  {t:"Cezalandırılma",o:["Cezalandırıldığım duygusunu taşımıyorum.","Cezalandırılabileceğimi hissediyorum.","Cezalandırılmayı bekliyorum.","Cezalandırıldığımı hissediyorum."]},
+  {t:"Kendinden Nefret",o:["Kendimden nefret etmiyorum.","Kendimden sıkıldım.","Kendimden nefret ediyorum.","Kendimi sevmiyorum."]},
+  {t:"Özeleştiri",o:["Kendimi diğer insanlardan daha kötü görmüyorum.","Hata ve zayıflıklarım için kendimi eleştiriyorum.","Hatalarımdan dolayı kendimi her zaman suçluyorum.","Her kötü şeyin olmasında kendimi suçluyorum."]},
+  {t:"İntihar Düşünceleri",o:["Kendime zarar vermeyi aklımdan geçirmiyorum.","Zaman zaman kendime zarar vermeyi düşünüyorum ama bunları gerçekleştirmiyorum.","Kendimi öldürmeyi istiyorum.","Fırsatım olsa kendimi öldürürdüm."]},
+  {t:"Ağlama",o:["Normalden fazla ağlamıyorum.","Eskiye göre daha fazla ağlıyorum.","Şimdi her zaman ağlıyorum.","Eskiden ağlayabilirdim ama şimdi istesem de ağlayamıyorum."]},
+  {t:"Sinirlilik",o:["Alışılmış düzeyin ötesinde sinirlenip huzursuz olmuyorum.","Her zamankinden daha kolay sinirlenip huzursuz oluyorum.","Her zamankinden çok sinirlenip huzursuz oluyorum.","Artık her şey beni sinir ediyor."]},
+  {t:"Sosyal Çekilme",o:["Diğer insanlara karşı ilgimi kaybetmedim.","Diğer insanlara karşı eskisine göre daha az ilgi duyuyorum.","Diğer insanlar konusundaki ilgimin büyük bölümünü yitirdim.","Diğer insanlara karşı her türlü ilgimi yitirdim."]},
+  {t:"Kararsızlık",o:["Her zamanki kadar iyi karar verebiliyorum.","Her zamankinden daha çok karar vermekten kaçınıyorum.","Karar vermekte çok güçlük çekiyorum.","Artık hiç karar veremiyorum."]},
+  {t:"Bedensel Görünüm",o:["Görünüşümün eskisinden daha kötü olduğunu sanmıyorum.","Yaşlandığımdan ya da çekiciliğimi yitirdiğimden endişeliyim.","Görünüşümü değiştiren ve beni çirkinleştiren şeyler oldu.","Çok çirkin olduğumu düşünüyorum."]},
+  {t:"Çalışma Güçlüğü",o:["Her zamankinden daha kötü çalışmıyorum.","Bir şeyler yapmaya başlamak için kendime daha çok çaba harcamam gerekiyor.","Her işi yapmak için kendimi çok zorlamam gerekiyor.","Hiç çalışamıyorum."]},
+  {t:"Uyku Bozukluğu",o:["Her zamankinden daha kötü uyumuyorum.","Her zamankinden biraz daha kötü uyuyorum.","Her zamankinden bir iki saat daha erken uyanıyor ve tekrar uyuyamıyorum.","Her zamankinden birkaç saat daha erken uyanıyor ve tekrar uyuyamıyorum."]},
+  {t:"Yorgunluk",o:["Normalden daha çok yorulmuyorum.","Her zamankinden daha çabuk yoruluyorum.","Neredeyse her şey beni yoruyor.","Yorgunluktan hiçbir şey yapamıyorum."]},
+  {t:"İştah Bozukluğu",o:["İştahım her zamankinden farklı değil.","İştahım pek iyi değil.","İştahım çok azaldı.","Artık hiç iştahım yok."]},
+  {t:"Kilo Kaybı",o:["Son zamanlarda kilo vermedim ya da çok az verdim.","Son iki ayda 2,5 kilodan fazla verdim.","Son iki ayda 5 kilodan fazla verdim.","Son iki ayda 7,5 kilodan fazla verdim."]},
+  {t:"Sağlık Sorunları",o:["Sağlığım konusunda her zamankinden fazla endişeli değilim.","Ağrı ve sancılar, mide bozukluğu ya da kabızlık gibi sıkıntılarım var.","Sağlığım konusunda çok kaygılanıyorum ve başka şeyleri düşünmek güçleşiyor.","Sağlığım konusunda o kadar kaygılanıyorum ki başka hiçbir şeyi düşünemiyorum."]},
+  {t:"Cinsel İlgi",o:["Son zamanlarda cinselliğe ilgimde bir değişiklik fark etmedim.","Cinselliğe eskisinden daha az ilgi duyuyorum.","Cinselliğe karşı ilgim çok azaldı.","Cinselliğe karşı ilgimi tamamen yitirdim."]}
+];
+
+// ---------- BAI ----------
+const BAI_ITEMS = [
+  "Bedeninizde uyuşma veya karıncalanma","Sıcaklık hissi","Bacaklarda titreme",
+  "Rahatlayamama","En kötüsünün olacağı korkusu","Baş dönmesi veya sersemlik hissi",
+  "Kalp çarpıntısı","Dengesiz hissetme","Dehşete kapılma","Sinirlilik",
+  "Boğuluyormuş gibi hissetme","Ellerde titreme","Sarsılma",
+  "Kontrolünü kaybetme korkusu","Nefes almada güçlük","Ölüm korkusu",
+  "Paniğe kapılma","Hazımsızlık veya karnınızda rahatsızlık hissi",
+  "Bayılacakmış gibi hissetme","Yüzünüzde ateş basması","Terleme (sıcaklığa bağlı değil)"
+];
+const BAI_OPTS = ["Hiç","Hafif","Orta","Ciddi"];
+const BAI_OPTS_FULL = ["Hiç","Hafif düzeyde, çok rahatsız etmedi","Orta düzeyde, oldukça rahatsız etti ama katlanabildim","Ciddi düzeyde, dayanmakta çok zorlandım"];
+
+// ---------- YSQ: Resmi puanlama anahtarı (Karaosmanoğlu ve ark., 2024) ----------
+// idx dizileri 0-tabanlı (madde no - 1)
+const YSQ_SCHEMAS = [
+  {name:"Başarısızlık",               color:"#A0526A", idx:[5,23,41,59,77]},
+  {name:"Bağımlılık",                 color:"#7B5EA7", idx:[6,24,60,78]},
+  {name:"Boyun Eğicilik",             color:"#6A8A7A", idx:[9,27,45,63,81]},
+  {name:"İç İçelik",                  color:"#7A9A5A", idx:[8,26,44,62,80]},
+  {name:"Terk Edilme",                color:"#C17F5A", idx:[1,19,37,55,73]},
+  {name:"Duygusal Yoksunluk",         color:"#8B7355", idx:[0,18,36,54,72]},
+  {name:"Sosyal İzolasyon",           color:"#4A7FA5", idx:[3,39,57,75]},
+  {name:"Duyguları Bastırma",         color:"#507080", idx:[11,29,47,65,83]},
+  {name:"Kusurluluk",                 color:"#6B8E6B", idx:[4,22,40,58,76,42,89]},
+  {name:"Büyüklenmecilik",            color:"#5A8AA0", idx:[21,31,49,67,85]},
+  {name:"Statü Arayıcılık",           color:"#8080A0", idx:[12,30,13,15,33,51,69,87]},
+  {name:"Yetersiz Özdenetim",         color:"#A07850", idx:[14,32,50,68,86]},
+  {name:"Ekonomik Dayanıksızlık",     color:"#C05050", idx:[61,70]},
+  {name:"Kuşkuculuk",                 color:"#A0522D", idx:[2,20,38,56,74,43]},
+  {name:"Kendini Feda",               color:"#9A7060", idx:[10,28,46,64,82]},
+  {name:"Cezalandırıcılık",           color:"#803030", idx:[48,66,84,17,35,58,71]},
+  {name:"Dayanıksızlık / Karamsarlık",color:"#707090", idx:[7,25,79,16,34,52,88]}
+];
+
+const YSQ_Q = [
+  "Bana bakan, benimle zaman geçiren, başıma gelen olaylarla gerçekten ilgilenen kimsem olmadı.",           // 1  Duygusal Yoksunluk
+  "Beni terk edeceklerinden korktuğum için yakın olduğum insanların peşini bırakmam.",                      // 2  Terk Edilme
+  "İnsanların beni kullandıklarını hissediyorum.",                                                          // 3  Kuşkuculuk
+  "Uyumsuzum.",                                                                                             // 4  Sosyal İzolasyon
+  "Beğendiğim hiçbir erkek/kadın, kusurlarımı görürse beni sevmez.",                                        // 5  Kusurluluk
+  "İş (veya okul) hayatımda neredeyse hiçbir şeyi diğer insanlar kadar iyi yapamıyorum.",                  // 6  Başarısızlık
+  "Günlük yaşamımı tek başıma idare edebilme becerisine sahip olduğumu hissetmiyorum.",                    // 7  Bağımlılık
+  "Kötü bir şey olacağı duygusundan kurtulamıyorum.",                                                       // 8  Dayanıksızlık/Karamsarlık
+  "Anne babamdan ayrılmayı, bağımsız hareket edebilmeyi, yaşıtlarım kadar başaramadım.",                   // 9  İç İçelik
+  "Eğer istediğimi yaparsam, başımı derde sokarım diye düşünürüm.",                                         // 10 Boyun Eğicilik
+  "Genellikle yakınlarıma ilgi gösteren ve bakan ben olurum.",                                              // 11 Kendini Feda
+  "Olumlu duygularımı diğerlerine göstermekten utanırım (sevdiğimi, önemsediğimi göstermek gibi).",         // 12 Duyguları Bastırma
+  "Yaptığım çoğu şeyde en iyi olmalıyım; ikinci olmayı kabullenemem.",                                     // 13 Statü Arayıcılık
+  "Diğer insanlardan bir şeyler istediğimde bana \"hayır\" denilmesini çok zor kabullenirim.",              // 14 Statü Arayıcılık
+  "Kendimi sıradan ve sıkıcı işleri yapmaya zorlayamam.",                                                   // 15 Yetersiz Özdenetim
+  "Paramın olması ve önemli insanlar tanıyor olmak beni değerli yapar.",                                    // 16 Statü Arayıcılık
+  "Her şey yolunda gidiyor görünse bile, bunun bozulacağını hissederim.",                                   // 17 Dayanıksızlık/Karamsarlık
+  "Eğer bir yanlış yaparsam, cezalandırılmayı hak ederim.",                                                 // 18 Cezalandırıcılık
+  "Çevremde bana sıcaklık, koruma ve duygusal yakınlık gösteren kimsem yok.",                              // 19 Duygusal Yoksunluk
+  "Diğer insanlara o kadar muhtacım ki onları kaybedeceğim diye çok endişeleniyorum.",                     // 20 Terk Edilme
+  "İnsanlara karşı tedbiri elden bırakamam yoksa bana kasıtlı olarak zarar vereceklerini hissederim.",     // 21 Kuşkuculuk
+  "Temel olarak diğer insanlardan farklıyım.",                                                              // 22 Büyüklenmecilik
+  "Gerçek beni tanırlarsa beğendiğim hiç kimse bana yakın olmak istemez.",                                 // 23 Kusurluluk
+  "İşleri halletmede son derece yetersizim.",                                                               // 24 Başarısızlık
+  "Gündelik işlerde kendimi başkalarına bağımlı biri olarak görüyorum.",                                   // 25 Bağımlılık
+  "Her an bir felaket (doğal, adli, mali veya tıbbi) olabilir diye hissediyorum.",                         // 26 Dayanıksızlık/Karamsarlık
+  "Annem, babam ve ben birbirimizin hayatı ve sorunlarıyla aşırı ilgili olmaya eğilimliyiz.",              // 27 İç İçelik
+  "Diğer insanların isteklerine uymaktan başka yolum yokmuş gibi hissediyorum; eğer böyle yapmazsam bir şekilde beni reddederler veya intikam alırlar.", // 28 Boyun Eğicilik
+  "Başkalarını kendimden daha fazla düşündüğüm için ben iyi bir insanım.",                                  // 29 Kendini Feda
+  "Duygularımı diğerlerine açmayı utanç verici bulurum.",                                                   // 30 Duyguları Bastırma
+  "En iyisini yapmalıyım, \"yeterince iyi\" ile yetinemem.",                                                // 31 Statü Arayıcılık
+  "Ben özel biriyim ve diğer insanlar için konulmuş olan kısıtlamaları veya sınırları kabul etmek zorunda değilim.", // 32 Büyüklenmecilik
+  "Eğer hedefime ulaşamazsam kolaylıkla yılgınlığa düşer ve vazgeçerim.",                                  // 33 Yetersiz Özdenetim
+  "Başkalarının da farkında olduğu başarılar benim için en değerlisidir.",                                  // 34 Statü Arayıcılık
+  "İyi bir şey olursa, bunu kötü bir şeyin izleyeceğinden endişe ederim.",                                 // 35 Cezalandırıcılık
+  "Eğer yanlış yaparsam, bunun özürü yoktur.",                                                              // 36 Cezalandırıcılık
+  "Birisi için özel olduğumu hiç hissetmedim.",                                                             // 37 Duygusal Yoksunluk
+  "Yakınlarımın beni terk edeceği ya da ayrılacağından endişe duyarım.",                                   // 38 Terk Edilme
+  "Herhangi bir anda birileri beni aldatmaya kalkışabilir.",                                                // 39 Kuşkuculuk
+  "Bir yere ait değilim, yalnızım.",                                                                        // 40 Sosyal İzolasyon
+  "Başkalarının sevgisine, ilgisine ve saygısına değer bir insan değilim.",                                 // 41 Kusurluluk
+  "İş ve başarı alanlarında birçok insan benden daha yeterli.",                                             // 42 Başarısızlık
+  "Doğru ile yanlışı birbirinden ayırmakta zorlanırım.",                                                    // 43 Kuşkuculuk
+  "Fiziksel bir saldırıya uğramaktan endişe duyarım.",                                                      // 44 İç İçelik
+  "Annem, babam ve ben özel hayatımız birbirimizden saklarsak, birbirimizi aldatmış hisseder veya suçluluk duyarız.", // 45 İç İçelik
+  "İlişkilerimde, diğer kişinin yönlendirici olmasına izin veririm.",                                      // 46 Boyun Eğicilik
+  "Yakınlarımla o kadar meşgulüm ki kendime çok az zaman kalıyor.",                                        // 47 Kendini Feda
+  "İnsanlarla beraberken içten ve cana yakın olmak benim için zordur.",                                    // 48 Duyguları Bastırma
+  "Tüm sorumluluklarımı yerine getirmek zorundayım.",                                                       // 49 Cezalandırıcılık
+  "İstediğimi yapmaktan alıkonulmaktan veya kısıtlanmaktan nefret ederim.",                                // 50 Büyüklenmecilik
+  "Uzun vadeli amaçlara ulaşabilmek için şu andaki zevklerimden fedakarlık etmekte zorlanırım.",           // 51 Yetersiz Özdenetim
+  "Başkalarından yoğun bir ilgi görmezsem kendimi daha az önemli hissederim.",                             // 52 Statü Arayıcılık
+  "Yeterince dikkatli olmazsanız, neredeyse her zaman bir şeyler ters gider.",                             // 53 Dayanıksızlık/Karamsarlık
+  "Eğer işimi doğru yapmazsam sonuçlara katlanmam gerekir.",                                               // 54 Cezalandırıcılık (not in key — included as filler)
+  "Beni gerçekten dinleyen, anlayan veya benim gerçek ihtiyaçlarımı ve duygularımı önemseyen kimsem olmadı.", // 55 Duygusal Yoksunluk
+  "Önem verdiğim birisinin benden uzaklaştığını sezersem çok kötü hissederim.",                            // 56 Terk Edilme
+  "Diğer insanların niyetleriyle ilgili oldukça şüpheciyimdir.",                                           // 57 Kuşkuculuk
+  "Kendimi diğer insanlara uzak veya kopmuş hissediyorum.",                                                // 58 Sosyal İzolasyon
+  "Kendimi sevilebilecek biri gibi hissetmiyorum.",                                                         // 59 Kusurluluk
+  "İş (okul) hayatımda diğer insanlar kadar yetenekli değilim.",                                           // 60 Başarısızlık
+  "Gündelik işler için benim kararlarıma güvenilemez.",                                                     // 61 Bağımlılık
+  "Tüm paramı kaybedip çok fakir veya zavallı duruma düşmekten endişe duyarım.",                           // 62 Ekonomik Dayanıksızlık
+  "Çoğunlukla annem ve babamın benimle iç içe yaşadığını hissediyorum – Benim kendime ait bir hayatım yok.", // 63 İç İçelik
+  "Kendim için ne istediğimi bilmediğim için daima benim adıma diğer insanların karar vermesine izin veririm.", // 64 Boyun Eğicilik
+  "Ben hep başkalarının sorunlarını dinleyen kişi oldum.",                                                  // 65 Kendini Feda
+  "Kendimi o kadar kontrol ederim ki insanlar beni duygusuz veya hissiz bulurlar.",                        // 66 Duyguları Bastırma
+  "Başarmak ve bir şeyler yapmak için sürekli bir baskı altındayım.",                                      // 67 Cezalandırıcılık
+  "Diğer insanların uyduğu kurallara ve geleneklere uymak zorunda olmadığımı hissediyorum.",               // 68 Büyüklenmecilik
+  "Benim yararıma olduğunu bilsem bile hoşuma gitmeyen şeyleri yapmaya kendimi zorlayamam.",               // 69 Yetersiz Özdenetim
+  "Bir toplantıda fikrimi söylediğimde veya bir topluluğa tanıtıldığımda onaylanılmayı ve takdir görmeyi isterim.", // 70 Statü Arayıcılık
+  "Ne kadar çok çalışırsam çalışayım, maddi olarak iflas edeceğimden ve neredeyse her şeyimi kaybedeceğimden endişe ederim.", // 71 Ekonomik Dayanıksızlık
+  "Neden yanlış yaptığımın önemi yoktur; eğer hata yaptıysam sonucuna da katlanmam gerekir.",              // 72 Cezalandırıcılık
+  "Hayatımda ne yapacağımı bilmediğim zamanlarda uygun bir öneride bulunacak veya beni yönlendirecek kimsem olmadı.", // 73 Duygusal Yoksunluk
+  "İnsanların beni terk edeceği endişesiyle bazen onları kendimden uzaklaştırırım.",                       // 74 Terk Edilme
+  "Genellikle insanların asıl veya art niyetlerini araştırırım.",                                          // 75 Kuşkuculuk
+  "Kendimi hep grupların dışında hissederim.",                                                              // 76 Sosyal İzolasyon
+  "Kabul edilemeyecek pek çok özelliğim yüzünden insanlara kendimi açamıyorum veya beni tam olarak tanımalarına izin vermiyorum.", // 77 Kusurluluk
+  "İş (okul) hayatımda diğer insanlar kadar zeki değilim.",                                                // 78 Başarısızlık
+  "Ortaya çıkan gündelik sorunları çözebilme konusunda kendime güvenmiyorum.",                              // 79 Bağımlılık
+  "Bir doktor tarafından herhangi bir ciddi hastalık bulunmamasına rağmen bende ciddi bir hastalığın gelişmekte olduğu endişesine kapılıyorum.", // 80 Dayanıksızlık/Karamsarlık
+  "Sık sık annemden babamdan ya da eşimden ayrı bir kimliğimin olmadığını hissediyorum.",                  // 81 İç İçelik
+  "Haklarıma saygı duyulmasını ve duygularımın hesaba katılmasını istemekte çok zorlanıyorum.",            // 82 Boyun Eğicilik
+  "Başkaları beni, diğerleri için çok, kendim için az şey yapan biri olarak görüyorlar.",                  // 83 Kendini Feda
+  "Diğerleri beni duygusal olarak soğuk bulurlar.",                                                         // 84 Duyguları Bastırma
+  "Kendimi sorumluluktan kolayca sıyıramıyorum veya hatalarım için gerekçe bulamıyorum.",                  // 85 Cezalandırıcılık
+  "Benim yaptıklarımın, diğer insanların katkılarından daha önemli olduğunu hissediyorum.",                // 86 Büyüklenmecilik
+  "Kararlarıma nadiren sadık kalabilirim.",                                                                 // 87 Yetersiz Özdenetim
+  "Bir dolu övgüler ve iltifat almam kendimi değerli birisi olarak hissetmemi sağlar.",                    // 88 Statü Arayıcılık
+  "Yanlış bir kararın bir felakete yol açabileceğinden endişe ederim.",                                    // 89 Dayanıksızlık/Karamsarlık
+  "Ben cezalandırılmayı hak eden kötü bir insanım."                                                        // 90 Kusurluluk
+];
+
+// ---------- Şema Mod Ölçeği (SMÖ) – Resmi Puanlama Anahtarı ----------
+// Aytaç, Köse Karaca & Karaosmanoğlu (2020) – 113 madde, 14 mod
+// qIdx = madde numarası - 1  (0-tabanlı)
+const SMO_MODES = [
+  { name:"İncinmiş Çocuk Modu",        color:"#4A7FA5",
+    qIdx:[2,4,30,44,59,62,96,97,101,107] },        // Maddeler: 3,5,31,45,60,63,97,98,102,108
+  { name:"Kızgın Çocuk Modu",          color:"#E07040",
+    qIdx:[18,36,41,43,49,55,67,70,94,100] },       // 19,37,42,44,50,56,68,71,95,101
+  { name:"Mutlu Çocuk Modu",           color:"#60A060",
+    qIdx:[0,15,17,42,53,86,87,103,110] },          // 1,16,18,43,54,87,88,104,111
+  { name:"Dürtüsel Çocuk Modu",        color:"#D4A020",
+    qIdx:[10,13,29,34,58,60,69,88] },              // 11,14,30,35,59,61,70,89
+  { name:"Disiplinsiz Çocuk Modu",     color:"#C08040",
+    qIdx:[11,57,61,98] },                          // 12,58,62,99
+  { name:"Öfkeli Çocuk Modu",          color:"#C03030",
+    qIdx:[12,20,21,40,47,83,89,92,111] },          // 13,21,22,41,48,84,90,93,112
+  { name:"Uyumlu Teslimci Modu",       color:"#9060A0",
+    qIdx:[6,16,31,32,48,91,99] },                  // 7,17,32,33,49,92,100
+  { name:"Kopuk Korungan Modu",        color:"#607090",
+    qIdx:[23,27,28,33,37,52,56,66,79] },           // 24,28,29,34,38,53,57,67,80
+  { name:"Kopuk Kendini Avutan Modu",  color:"#7070A0",
+    qIdx:[35,45,51,77] },                          // 36,46,52,78
+  { name:"Büyüklenmeci Modu",          color:"#A07030",
+    qIdx:[8,9,22,25,38,65,72,80,82] },             // 9,10,23,26,39,66,73,81,83
+  { name:"Zorbalık ve Saldırı Modu",   color:"#902020",
+    qIdx:[19,26,46,68,84,90,93,102] },             // 20,27,47,69,85,91,94,103
+  { name:"Cezalandırıcı Ebeveyn Modu", color:"#6B2020",
+    qIdx:[1,3,7,14,51,63,75,78,85,106] },          // 2,4,8,15,52,64,76,79,86,107
+  { name:"Beklentili Ebeveyn Modu",    color:"#806030",
+    qIdx:[5,39,73,74,81,95,104] },                 // 6,40,74,75,82,96,105
+  { name:"Sağlıklı Yetişkin Modu",     color:"#3080A0",
+    qIdx:[24,54,64,71,76,105,108,109,112] }        // 25,55,65,72,77,106,109,110,113
+];
+
+// 113 madde – görseldeki sırayla birebir
+const SMO_Q = [
+  "Sevildiğimi ve kabul edildiğimi hissediyorum.",                                                           // 1
+  "Kendimden zevk alacak şeyleri esirgiyorum çünkü bunu hak etmiyorum.",                                    // 2
+  "Oldum olası yetersiz, kusurlu veya eksik hissediyorum.",                                                  // 3
+  "Kendimi cezalandırmaya yönelik bedenime/kendime zarar verme eğilimlerim var (örn., kendimi kesmek).",    // 4
+  "Kaybolmuş hissediyorum.",                                                                                 // 5
+  "Kendime karşı çok katıyım.",                                                                              // 6
+  "Çatışmak, terslenmek veya dışlanmak istemediğim için diğer insanları memnun etmeye çok uğraşırım.",     // 7
+  "Kendimi affedemiyorum.",                                                                                  // 8
+  "İlginin benim üstümde olmasını sağlayacak şeyler yaparım.",                                              // 9
+  "İnsanlar dediğimi yapmadıkları zaman sinirlenirim.",                                                     // 10
+  "Kendimi kontrol etmekte zorlanıyorum.",                                                                   // 11
+  "Eğer amacıma ulaşamazsam, kolayca hayal kırıklığına uğrar ve vazgeçerim.",                              // 12
+  "Şiddet içeren patlamalarım oluyor.",                                                                      // 13
+  "Başımı derde sokacak veya insanları kıracak şekilde dürtüsel davranırım veya duygularımı ifade ederim.", // 14
+  "Kötü bir şey olursa benim hatamdır.",                                                                    // 15
+  "Kendimi hoşnut ve rahat hissediyorum.",                                                                   // 16
+  "Beraber olduğum insanlara göre kendimi değiştiririm, böylece benden hoşlanırlar veya beni onaylarlar.",  // 17
+  "Diğer insanlarla aramda bir bağ olduğunu hissediyorum.",                                                 // 18
+  "Mücadele etmezsem insanlar beni ya istismar eder/kullanır ya da ihmal ederler.",                         // 19
+  "Kendisi ile dalga geçilmesine izin veren kişi bir hiçtir.",                                              // 20
+  "Beni kızdıran insanlara fiziksel olarak saldırıda bulunurum.",                                           // 21
+  "Bir kez sinirlenmeye başlarsam, genellikle kızgınlığımı kontrol edemem ve kendimi kaybederim.",          // 22
+  "Benim için Bir Numara olmak önemlidir (örn. en popüler, en başarılı, en varlıklı, en güçlü).",          // 23
+  "Kayıtsız / duygusuz hissediyorum.",                                                                      // 24
+  "Duygularımın beni etkilemesine izin vermeden sorunları mantıksal bir şekilde çözebiliyorum.",            // 25
+  "İkinci sırada olmakla yetinmem.",                                                                        // 26
+  "Saldırı en iyi savunmadır.",                                                                             // 27
+  "Diğer insanlara karşı soğuk hissediyorum.",                                                              // 28
+  "Kendimi kopmuş hissediyorum (kendimle, duygularımla veya diğer insanlarla aramda bir bağ yok).",        // 29
+  "Duygularımı körlemesine izlerim.",                                                                       // 30
+  "Çaresiz hissediyorum.",                                                                                  // 31
+  "Başka insanların beni eleştirmesine veya aşağılamasına izin veririm.",                                   // 32
+  "İlişkilerimde, diğer kişinin daha üstte / hakimiyeti ele almasına izin veririm.",                       // 33
+  "Diğer insanlardan uzak hissediyorum.",                                                                   // 34
+  "Düşünmeden konuşurum ve bu nedenle ya başımı derde sokarım ya da başkalarını incitirdim.",               // 35
+  "Rahatsız edici duygularımı düşünmemi engelleyecek kadar kendimi aşırı düzeyde çalışmaya veririm veya spor yaparım.", // 36
+  "Özgürlüğümü veya bağımsızlığımı engelleyen insanlara kızgınım.",                                        // 37
+  "Hiçbir şey hissetmiyorum.",                                                                              // 38
+  "Diğer insanların ihtiyaçlarına ve duygularına aldırmaksızın ne istersem onu yaparım.",                  // 39
+  "Yapmam gerekenleri bitirmedikçe dinlenmeye veya eğlenmeye izin vermem.",                                 // 40
+  "Sinirlendiğimde etrafta ne varsa fırlatırım.",                                                           // 41
+  "Birisine öfkelenmiş hissediyorum.",                                                                      // 42
+  "Diğer insanlarla uyum içinde olduğumu hissediyorum.",                                                    // 43
+  "İçimde boşaltmak istediğim yoğun bir öfke var.",                                                        // 44
+  "Yalnız hissediyorum.",                                                                                   // 45
+  "Duygularımdan kaçınmak için beni uyaran veya sakinleştiren şeyler yapmayı severim (örn. çalışmak, kumar oynamak, yemek, alışveriş, cinsel etkinlikler, TV seyretmek).", // 46
+  "Eşitlik diye bir şey yoktur, bu nedenle en iyisi diğerlerinden üstte olmaktır.",                        // 47
+  "Sinirlendiğimde kendimi kaybederim ve diğer insanları tehdit ederim.",                                   // 48
+  "Kendi isteklerimi söylemektense, diğer insanların istediklerini yapmasına izin veririm.",                // 49
+  "Birisi benim yanımda değilse bana karşıdır.",                                                            // 50
+  "Canımı sıkan düşünceler veya duygularım beni rahatsız etmesin diye kendimi hep bir işle meşgul ederim.", // 51
+  "Başkalarına sinirlenirsen kötü bir insansınızdır.",                                                      // 52
+  "İnsanlarla bir arada olmak istemiyorum.",                                                                // 53
+  "Hayatımda tam bir istikrar, denge ve emniyet/güven olduğunu hissediyorum.",                             // 54
+  "Duygularımı ne zaman açıp ne zaman açmayacağımı bilirim.",                                               // 55
+  "Beni yalnız bıraktığı veya terk ettiği için birisine kızgınım.",                                        // 56
+  "Diğer insanlarla aramda bir bağ olduğunu hissetmiyorum.",                                               // 57
+  "Benim yararıma olduğunu bilsem bile, sıkıcı işleri yapmak için kendimi zorlayamam.",                    // 58
+  "Kuralları çiğnerim ve sonra bundan pişman olurum.",                                                     // 59
+  "Aşağılanmış hissediyorum.",                                                                              // 60
+  "Önce yapar sonra düşünürüm.",                                                                            // 61
+  "Kolay sıkılırım ve ilgim çabuk kaybolur.",                                                              // 62
+  "Çevremde insanlar varken bile kendimi yalnız hissederim.",                                               // 63
+  "Başka insanların yaptığı zevk veren / hoşa giden şeyleri yapmak için kendime izin vermiyorum çünkü ben kötüyüm.", // 64
+  "Aşırıya kaçmadan ihtiyaçlarımın karşılanmasını sağlarım.",                                              // 65
+  "Pek çok insandan daha değerli ve daha iyiyim.",                                                         // 66
+  "Hiçbir şeyi önemsemiyorum, benim için ne olsa fark etmez.",                                             // 67
+  "Birisi, nasıl hissetmem veya davranmam gerektiğini söylerse sinirlenirim.",                              // 68
+  "Diğer insanları yönetmezsen, sen yönetilirsin.",                                                        // 69
+  "Sonuçlarını düşünmeden, ne hissedersem söylerim veya dürtülerimle / düşünmeden / içimden nasıl gelirse öyle davranırım.", // 70
+  "Bana yaptıklarından dolayı insanları azarlayasım; bana yaptıklarının yüzlerine vurasım geliyor.",       // 71
+  "Kendime bakabilirim.",                                                                                   // 72
+  "Başkalarına karşı oldukça eleştirilebilirdir.",                                                          // 73  (→ Talep Edici)
+  "Başarmak ve işleri bitirmek için sürekli bir baskı altındayım.",                                        // 74
+  "Hata yapmamaya çalışırım, aksi hâlde moralim bozulur, çökerim.",                                       // 75
+  "Cezalandırılmayı hak ediyorum.",                                                                        // 76
+  "Öğrenebilirim, olgunlaşabilirim ve değişebilirim.",                                                     // 77
+  "Üzücü düşünceler ve duygulardan kurtulmak için dikkatimi başka şeylere veririm.",                       // 78
+  "Kendime kızgınım.",                                                                                     // 79
+  "Tek düze / donuk hissediyorum.",                                                                        // 80
+  "Yaptığım her şeyde en iyi olmalıyım.",                                                                  // 81
+  "Standartlarımı tutturmak için zevkten, sağlıktan veya mutluluktan vazgeçiyorum.",                       // 82
+  "İnsanlara karşı talepkârımdır.",                                                                        // 83
+  "Sinirlenirsen insanları kıracak kadar kontrolden çıkarım.",                                             // 84
+  "Kimse bana dokunamaz.",                                                                                  // 85
+  "Ben kötü bir insanım.",                                                                                  // 86
+  "Kendimi güvende hissediyorum.",                                                                         // 87
+  "Dinlenildiğimi, anlaşıldığımı, değer verildiğimi hissediyorum.",                                       // 88
+  "Dürtülerimi kontrol etmek benim için imkânsızdır.",                                                     // 89
+  "Sinirlendiğimde bir şeyler kırarım.",                                                                   // 90
+  "Başkalarına hükmettiğiniz sürece size bir şey olmaz.",                                                  // 91
+  "İşler istediğim gibi olmasa bile sesim çıkmaz, geride dururum.",                                        // 92
+  "Kızgınlığımın kontrolden çıktığı olur.",                                                                // 93
+  "Başkaları ile dalga geçerim.",                                                                          // 94
+  "Bana yaptıklarından dolayı, birisine vuracak veya zarar verecek gibi hissediyorum.",                    // 95
+  "İşleri yapmak için bir doğru ve bir de yanlış yol olduğunu biliyorum; ben, yaptıklarımı doğru şekilde yapmak için çok çalışırım yoksa kendimi eleştirmeye başlarım.", // 96
+  "Çoğu zaman kendimi dünyada yapayalnız hissederim.",                                                     // 97
+  "Güçsüz ve aciz hissediyorum.",                                                                          // 98
+  "Tembelim.",                                                                                             // 99
+  "Benim için önemli olan insanlarla ilgili her şeyi kabullenmem gerekir.",                                // 100
+  "Kandırıldım veya bana dürüst davranılmadı.",                                                           // 101
+  "Kenara atılmış veya dışlanmış hissediyorum.",                                                          // 102
+  "Başkalarını küçümserim.",                                                                               // 103
+  "İyimser hissediyorum.",                                                                                 // 104
+  "Çoğu insandan daha fazla sorumluluk sahibi olmaya kendimi zorluyorum.",                                 // 105
+  "Haksız bir şekilde eleştirildiğimde, tacize uğradığımda veya kullanıldığımda kendimi savunabilirim.",  // 106
+  "Bana kötü bir şey olduğunda anlayış hak etmiyorum.",                                                   // 107
+  "Kimsenin beni sevmediğini hissediyorum.",                                                              // 108
+  "Özünde iyi bir insan olduğumu hissediyorum.",                                                          // 109
+  "Değer verdiğim şeylere ulaşmak için, gerektiğinde, sıkıcı ve rutin işleri tamamlamaya tahammülüm vardır.", // 110
+  "Kendimi doğal ve neşeli hissediyorum.",                                                                 // 111
+  "Birisini öldürebilecek kadar sinirlenebiliyorum.",                                                     // 112
+  "Kim olduğumu ve kendimi mutlu etmek için ne yapmam gerektiğini bilirim."                               // 113
+];
+
+// =====================================================================
+// APP STATE
+// =====================================================================
+let selectedInvs = [];
+let queue = [];          // queue of inv indices to complete
+let queueIdx = 0;        // current position in queue
+let answers = {};        // {bdi:{0:2,...}, bai:{...}, ysq:{...}, smo:{...}}
+let clientInfo = {};
+let completedInvs = [];  // inv indices that are done
+
+const INV_META = [
+  {id:'bdi',  icon:'😔', title:'Beck Depresyon Ölçeği',              subtitle:'21 madde',  color:'#5A8FD4'},
+  {id:'bai',  icon:'😰', title:'Beck Anksiyete Ölçeği',              subtitle:'21 madde',  color:'#D45A8F'},
+  {id:'ysq',  icon:'🧩', title:'Young Şema Ölçeği (YSQ)',            subtitle:'90 madde',  color:'#7B9E87'},
+  {id:'smo',  icon:'🔄', title:'Şema Mod Ölçeği (SMÖ)',              subtitle:'113 madde', color:'#C17F5A'},
+  {id:'ctq',  icon:'🧒', title:'Çocukluk Çağı Travma Ölçeği (CTQ)', subtitle:'28 madde',  color:'#7A5A9A'},
+  {id:'scs',  icon:'🤍', title:'Öz-Şefkat Ölçeği (SCS)',            subtitle:'26 madde',  color:'#D46080'},
+  {id:'rse',  icon:'🪞', title:'Rosenberg Öz-Saygı Ölçeği',         subtitle:'10 madde',  color:'#5A9AA0'},
+  {id:'ders', icon:'🌊', title:'Duygu Düzenleme Güçlükleri Ölçeği', subtitle:'36 madde',  color:'#6070C0'}
+];
+
+function toggleInv(idx, el) {
+  const i = selectedInvs.indexOf(idx);
+  if (i===-1) { selectedInvs.push(idx); el.classList.add('selected'); }
+  else { selectedInvs.splice(i,1); el.classList.remove('selected'); }
+}
+
+function startInventories() {
+  const name = document.getElementById('clientName').value.trim();
+  const kvkk = document.getElementById('kvkkConsent').checked;
+
+  if (!kvkk) {
+    showEl('kvkkError');
+    document.getElementById('kvkkConsent').closest('.kvkk-box').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  hideEl('kvkkError');
+
+  if (!name || selectedInvs.length===0) { showEl('startError'); return; }
+  hideEl('startError');
+
+  const today = document.getElementById('clientDate').value || new Date().toLocaleDateString('tr-TR');
+  clientInfo = {
+    name,
+    age: document.getElementById('clientAge').value,
+    email: document.getElementById('clientEmail').value,
+    date: today
+  };
+
+  selectedInvs.sort((a,b)=>a-b);
+  queue = [...selectedInvs];
+  queueIdx = 0;
+  completedInvs = [];
+  answers = {};
+
+  document.getElementById('progressWrap').style.display = 'block';
+  goToInventory(queue[queueIdx]);
+}
+
+function goToInventory(invIdx) {
+  const meta = INV_META[invIdx];
+  document.getElementById('invBadge').textContent = meta.icon;
+  document.getElementById('invTitle').textContent = meta.title;
+  document.getElementById('invSubtitle').textContent = meta.subtitle + ' • Lütfen her soruyu yanıtlayın';
+
+  if (invIdx===0) renderBDI();
+  else if (invIdx===1) renderBAI();
+  else if (invIdx===2) renderYSQ();
+  else if (invIdx===3) renderSMO();
+  else if (invIdx===4) renderCTQ();
+  else if (invIdx===5) renderSCS();
+  else if (invIdx===6) renderRSE();
+  else if (invIdx===7) renderDERS();
+
+  document.getElementById('stepCurrent').textContent = queueIdx+1;
+  document.getElementById('stepTotal').textContent = queue.length;
+
+  updateProgress();
+  showScreen('screenInventory');
+  window.scrollTo(0,0);
+}
+
+function updateProgress() {
+  const pct = Math.round((queueIdx / queue.length)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+  document.getElementById('progressText').textContent = INV_META[queue[queueIdx]]?.title || 'Tamamlandı';
+}
+
+// ---- RENDER BDI ----
+function renderBDI() {
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki ifade gruplarını dikkatlice okuyunuz. Her gruptaki ifadelerden <strong>bugün dahil son iki haftadaki</strong> durumunuzu en iyi tanımlayan ifadeyi seçiniz.';
+  document.getElementById('scaleLabels').innerHTML = '';
+  const c = document.getElementById('questionsContainer'); c.innerHTML='';
+  if (!answers.bdi) answers.bdi={};
+  BDI_Q.forEach((q,qi)=>{
+    const saved = answers.bdi[qi];
+    const card = mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='bdi_q_'+qi;
+    let opts='';
+    q.o.forEach((o,oi)=>{ opts+=`<div class="beck-opt${saved===oi?' selected':''}" onclick="selBDI(${qi},${oi},this)"><span class="os">${oi}</span><span class="ot">${o}</span></div>`; });
+    card.innerHTML=`<div class="q-num">SORU ${qi+1}</div><div class="q-text">${q.t}</div><div class="beck-options">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selBDI(qi,oi,el){ answers.bdi=answers.bdi||{}; answers.bdi[qi]=oi; markAnswered('bdi_q_'+qi,el,'.beck-opt'); }
+
+// ---- RENDER BAI ----
+function renderBAI() {
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki belirtilerin <strong>son bir hafta içinde</strong> sizi ne kadar rahatsız ettiğini belirtiniz.';
+  document.getElementById('scaleLabels').innerHTML = `<div class="scale-labels-box"><h4>Yanıt Ölçeği</h4>${BAI_OPTS_FULL.map((o,i)=>`<div class="scale-item"><div class="scale-num">${i}</div><span>${o}</span></div>`).join('')}</div>`;
+  const c = document.getElementById('questionsContainer'); c.innerHTML='';
+  if (!answers.bai) answers.bai={};
+  BAI_ITEMS.forEach((item,qi)=>{
+    const saved=answers.bai[qi];
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='bai_q_'+qi;
+    let opts=BAI_OPTS.map((o,oi)=>`<div class="bai-opt${saved===oi?' selected':''}" onclick="selBAI(${qi},${oi},this)"><span class="bv">${oi}</span> ${o}</div>`).join('');
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${item}</div><div class="bai-options">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selBAI(qi,oi,el){ answers.bai=answers.bai||{}; answers.bai[qi]=oi; markAnswered('bai_q_'+qi,el,'.bai-opt'); }
+
+// ---- RENDER YSQ ----
+function renderYSQ() {
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki ifadeleri okuyunuz ve her birinin size ne kadar uyduğunu <strong>1 (Hiç uygun değil) ile 6 (Tamamen uygun)</strong> arasında değerlendiriniz.';
+  document.getElementById('scaleLabels').innerHTML = scaleBox6();
+  const c=document.getElementById('questionsContainer'); c.innerHTML='';
+  if (!answers.ysq) answers.ysq={};
+  YSQ_Q.forEach((text,qi)=>{
+    const saved=answers.ysq[qi];
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='ysq_q_'+qi;
+    let opts=[1,2,3,4,5,6].map(v=>`<div class="s-opt${saved===v?' selected':''}" onclick="selYSQ(${qi},${v},this)"><span class="sv">${v}</span></div>`).join('');
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${text}</div><div class="schema-options">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selYSQ(qi,v,el){ answers.ysq=answers.ysq||{}; answers.ysq[qi]=v; markAnswered('ysq_q_'+qi,el,'.s-opt'); }
+
+// ---- RENDER SMO ----
+function renderSMO() {
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıda insanların kendilerini tanımlarken kullanabileceği ifadeler yer almaktadır. Lütfen her bir maddeyi <strong>genellikle</strong> bunları hangi sıklıkta hissettiğiniz ya da bunlara hangi sıklıkta inandığınız üzerinden derecelendirin.';
+  document.getElementById('scaleLabels').innerHTML = `<div class="scale-labels-box"><h4>Yanıt Ölçeği (Sıklık)</h4>
+    <div class="scale-item"><div class="scale-num">1</div><span>Hiçbir zaman ya da neredeyse hiçbir zaman</span></div>
+    <div class="scale-item"><div class="scale-num">2</div><span>Nadiren</span></div>
+    <div class="scale-item"><div class="scale-num">3</div><span>Bazen</span></div>
+    <div class="scale-item"><div class="scale-num">4</div><span>Sık sık</span></div>
+    <div class="scale-item"><div class="scale-num">5</div><span>Çoğu zaman</span></div>
+    <div class="scale-item"><div class="scale-num">6</div><span>Her zaman</span></div>
+  </div>`;
+  const c=document.getElementById('questionsContainer'); c.innerHTML='';
+  if (!answers.smo) answers.smo={};
+  SMO_Q.forEach((text,qi)=>{
+    const saved=answers.smo[qi];
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='smo_q_'+qi;
+    let opts=[1,2,3,4,5,6].map(v=>`<div class="s-opt${saved===v?' selected':''}" onclick="selSMO(${qi},${v},this)"><span class="sv">${v}</span></div>`).join('');
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${text}</div><div class="schema-options">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selSMO(qi,v,el){ answers.smo=answers.smo||{}; answers.smo[qi]=v; markAnswered('smo_q_'+qi,el,'.s-opt'); }
+
+function scaleBox6(){ return `<div class="scale-labels-box"><h4>Yanıt Ölçeği</h4>
+  <div class="scale-item"><div class="scale-num">1</div><span>Bana hiç uygun değil – tamamen yanlış</span></div>
+  <div class="scale-item"><div class="scale-num">2</div><span>Çoğunlukla bana uygun değil</span></div>
+  <div class="scale-item"><div class="scale-num">3</div><span>Orta derecede uygun</span></div>
+  <div class="scale-item"><div class="scale-num">4</div><span>Çoğunlukla bana uygun</span></div>
+  <div class="scale-item"><div class="scale-num">5</div><span>Büyük bölümü bana uygun</span></div>
+  <div class="scale-item"><div class="scale-num">6</div><span>Bana tamamen uygun – mükemmel biçimde tanımlıyor</span></div>
+</div>`; }
+
+// =======================================================================
+// CTQ – Çocukluk Çağı Travma Ölçeği (28 madde)
+// Bernstein & Fink (1998) — Türkçe: Şar ve ark. (2012)
+// 5 alt ölçek: Duygusal İstismar(EA) Fiziksel İstismar(PA)
+//              Cinsel İstismar(SA) Duygusal İhmal(EN) Fiziksel İhmal(PN)
+// Ters puanlanan: 2,5,7,13,19,26,28
+// Ölçek: 1=Hiçbir zaman, 2=Nadiren, 3=Bazen, 4=Sık sık, 5=Çok sık
+// =======================================================================
+const CTQ_Q = [
+  "Ailemi geçindirmek için yeterlince yiyeceğimiz yoktu.",              // 1  PN
+  "Koruyacak birileri olduğumu biliyordum.",                           // 2  EN (R)
+  "Birisi beni cinsel amaçlarla dokunmak ya da bana dokundurtmak istedi.", // 3 SA
+  "Ailemde biri bana insanı aşağılayacak ya da küçük düşürecek şeyler söyledi.", // 4 EA
+  "Ailemde biri bana ihtiyacım olan şeylere baktı.",                   // 5  PN (R)
+  "Ailemde biri bana nefret ettiğimi ya da istenmediğimi hissettirdi.", // 6 EA
+  "Güzel bir çocukluğum vardı.",                                       // 7  EN (R)
+  "Annem ya da babam ya da bir yetişkin beni beden ya da ruh sağlığı açısından tehlikeye sokacak kadar çok içti ya da uyuşturucu kullandı.", // 8 PN
+  "Beni yaralamak istediğini sandığım birileri bana dokunmaya ya da benim kendisine dokunmama çalıştı.", // 9 SA
+  "Ailemde biri beni o kadar şiddetli dövdü ki doktor ya da hastaneye gitmek zorunda kaldım.", // 10 PA
+  "Ailemde biri benim önemseyebileceğim şeyleri umursamadı.",          // 11 EN
+  "Ailem birbirlerine karşı güçlü bir yanda duran ve birbirlerini seven insanlar olarak görünüyordu.", // 12 EN (R)
+  "Ailemde biri beni bir yetişkin olarak değil bir obje gibi cinsel amaçlarla kullandı.", // 13 SA
+  "Ailemde biri benim duygularımı önemseyen şeyler söyleyip yapıyordu.", // 14 EN (R) — soru listede "önemseyen" = ters
+  "Ailemde biri bana gerçekten acı verecek kadar şiddetle vurdu.",     // 15 PA
+  "Güzel olmayan bir çocukluğum vardı.",                               // 16 EN
+  "Annem ya da babam hayatımda benim için önemliydi.",                 // 17 EN (R)
+  "Ailemde biri bana ya vücudumun bir yerlerine baktı ya da bana cinsel amaçla sergilendi.", // 18 SA
+  "Ailemde biri bana hakaret etti, ya da beni aşağıladı.",            // 19 EA
+  "En kötü cezam şiddet içermedi.",                                   // 20 PA (R)
+  "Ailemde biri bana öyle davrandı ki kendimi özel ve önemli hissedebildim.", // 21 EA (R)
+  "Ailemde biri beni belt, ağaç dalı, ip ya da sert bir şeyle dövdü.", // 22 PA
+  "Cinsel anlamda bana ilgisini yönelten biri oldu.",                 // 23 SA
+  "Ailem güçlü bir bütün teşkil ediyordu.",                          // 24 EN (R)
+  "İstismar ya da diğer travmatik yaşantılar yaşadığımı düşünüyorum.", // 25 SA
+  "Sıcak bir ev vardı ve ailem beni seviyordu.",                      // 26 EN (R)
+  "Benim için önemli olmayan şeyleri yapmam için beni zorladılar.",   // 27 EA
+  "Hayatım mükemmel değildi ama yine de iyi çocukluk dönemim vardı." // 28 EN (R)
+];
+// Subscale item indices (0-based) & reverse items
+const CTQ_SUB = [
+  {name:'Duygusal İstismar',color:'#9060A0',items:[3,5,18,26],rev:[]},
+  {name:'Fiziksel İstismar', color:'#C04040',items:[9,14,21],rev:[19]},      // 20(idx19) ters
+  {name:'Cinsel İstismar',   color:'#A03060',items:[2,8,12,17,22,24],rev:[]},
+  {name:'Duygusal İhmal',    color:'#5080B0',items:[1,6,10,11,15],rev:[1,6,11,16,23,25]}, // R: 2,7,12,13(idx),17(idx),24(idx),27(idx)
+  {name:'Fiziksel İhmal',    color:'#708040',items:[0,4,7],rev:[4]}          // 5(idx4) ters
+];
+// Proper subscale mapping (1-based item → subscale, R=reverse)
+// EA: 3,8,14,18,25 | PA: 9,11,12,16,22 | SA: 20,21,23,24,27
+// EN: 5,7,13,19,28(R) → actually standard CTQ:
+// EA items: 3,8,14,18,25   PA: 9,11,12,16,22   SA: 20,21,23,24,27   EN: 5,7,13,19,28   PN: 1,2,4,6,26
+// Reverse scored: 2,5,7,13,19,26,28
+const CTQ_SUBS = [
+  {name:'Duygusal İstismar', color:'#9060A0', idx:[2,7,13,17,24], rev:[]},
+  {name:'Fiziksel İstismar', color:'#C04040', idx:[8,10,11,15,21], rev:[]},
+  {name:'Cinsel İstismar',   color:'#A03060', idx:[19,20,22,23,26], rev:[]},
+  {name:'Duygusal İhmal',    color:'#5080B0', idx:[4,6,12,18,27],  rev:[4,6,12,18,27]},
+  {name:'Fiziksel İhmal',    color:'#708040', idx:[0,1,3,5,25],    rev:[1,5,25]}
+];
+const CTQ_REV = new Set([1,4,6,12,18,25,27]); // 0-based: items 2,5,7,13,19,26,28
+
+function renderCTQ(){
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki ifadeler çocukluk ve gençlik döneminizdeki bazı deneyimlerle ilgilidir. Lütfen her madde için ne sıklıkla olduğunu belirtin.';
+  document.getElementById('scaleLabels').innerHTML = `<div class="scale-labels-box"><h4>Yanıt Ölçeği</h4>
+    <div class="scale-item"><div class="scale-num">1</div><span>Hiçbir zaman doğru değil</span></div>
+    <div class="scale-item"><div class="scale-num">2</div><span>Nadiren doğru</span></div>
+    <div class="scale-item"><div class="scale-num">3</div><span>Bazen doğru</span></div>
+    <div class="scale-item"><div class="scale-num">4</div><span>Sık sık doğru</span></div>
+    <div class="scale-item"><div class="scale-num">5</div><span>Çok sık doğru</span></div>
+  </div>`;
+  const c=document.getElementById('questionsContainer'); c.innerHTML='';
+  if(!answers.ctq) answers.ctq={};
+  CTQ_Q.forEach((text,qi)=>{
+    const saved=answers.ctq[qi];
+    const opts=[1,2,3,4,5].map(v=>`<div class="s-opt${saved===v?' selected':''}" onclick="selCTQ(${qi},${v},this)"><span class="sv">${v}</span></div>`).join('');
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='ctq_q_'+qi;
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${text}</div><div class="schema-options" style="grid-template-columns:repeat(5,1fr)">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selCTQ(qi,v,el){ answers.ctq=answers.ctq||{}; answers.ctq[qi]=v; markAnswered('ctq_q_'+qi,el,'.s-opt'); }
+
+function buildCTQResult(){
+  const ans=answers.ctq||{};
+  function score(qi){ const r=CTQ_REV.has(qi); const v=ans[qi]||1; return r?(6-v):v; }
+  const subs=CTQ_SUBS.map(s=>{
+    let sum=0; s.idx.forEach(i=>sum+=score(i));
+    const avg=sum/s.idx.length;
+    const lv=avg<=1.5?'Minimal/Yok':avg<=2.5?'Hafif-Orta':avg<=3.5?'Orta-Şiddetli':'Şiddetli';
+    return{...s,sum,avg,lv};
+  });
+  const rows=subs.map(s=>{
+    const pct=((s.avg-1)/4*100).toFixed(0);
+    const lc=s.avg<=1.5?'#3A9A5A':s.avg<=2.5?'#B07520':s.avg<=3.5?'#C05020':'#B02020';
+    return `<tr><td>${s.name}</td><td>${s.sum} (ort: ${s.avg.toFixed(1)})</td>
+      <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${s.color}"></div></div></td>
+      <td style="color:${lc};font-weight:600">${s.lv}</td></tr>`;
+  }).join('');
+  return `<div class="result-card">
+    <h3>🧒 Çocukluk Çağı Travma Ölçeği</h3>
+    <p style="font-size:.78rem;color:var(--mid-gray);margin-bottom:14px">Her alt ölçek 5 madde üzerinden hesaplanmıştır. Kesme noktaları: ≤7 Minimal, 8–12 Hafif-Orta, 13–17 Orta-Şiddetli, ≥18 Şiddetli.</p>
+    <table class="s-table">
+      <thead><tr><th>Alt Ölçek</th><th>Puan</th><th>Düzey</th><th>Değerlendirme</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// =======================================================================
+// SCS – Öz-Şefkat Ölçeği (26 madde)
+// Neff (2003) — Türkçe: Akın (2010)
+// 6 alt ölçek: Öz-nezaket(OK), Öz-yargılama(OY-R), Ortak İnsanlık(OI),
+//              Yalıtılmışlık(YA-R), Bilinçlilik(BL), Aşırı Özdeşleşme(AO-R)
+// Ölçek: 1=Hemen hiç, 5=Hemen her zaman
+// =======================================================================
+const SCS_Q = [
+  "Başarısız olmak, yetersiz olmak veya hoşlanmadığım şeyler konusunda kendimi eleştirmeye eğilimliyim.",   // 1  OY-R
+  "Üzgün olduğumda, merak ve nezaketle yaklaşmaya çalışırım.",                                              // 2  OK
+  "Üzüldüğümde, duygularımı çoğu insanın da yaşadığını düşünmeye çalışırım.",                              // 3  OI
+  "Kendimi zor bir dönemde bulduğumda, benden ne beklediğimi düşünürüm.",                                   // 4  BL
+  "Üzgün olduğumda, kendime karşı nazik ve anlayışlı olmaya çalışırım.",                                   // 5  OK
+  "Hayal kırıklığına uğradığımda, duygusal açıdan dengesiz hissederim.",                                    // 6  AO-R
+  "Gerçekten güç bir dönemden geçerken, bazen kendimi yalnız ve izole hissederim.",                        // 7  YA-R
+  "Kendimi çok düşündüren ya da bunaltan olaylar yaşadığımda kendimi sakinleştiririm.",                    // 8  OK
+  "Başarısız olduğumda, yeterince başarılı olmayan insanlar için üzülürüm.",                               // 9  OI
+  "Kendimden hoşlanmadığım şeyler olduğunda kendimi aşağılarım.",                                          // 10 OY-R
+  "Çok ağır bir deneyim yaşıyorsam kendimi anlayışla karşılamaya çalışırım.",                              // 11 OK
+  "Üzgün hissedersem, duyguları sakin bir şekilde izlemeye çalışırım.",                                    // 12 BL
+  "Başarısız ya da yetersiz olduğumda, bana kötü şeyler yaşatan insanlara acımasız davranırım.",           // 13 OY-R
+  "Üzgün hissedersem, duygularımı abartmadığımdan emin olmaya çalışırım.",                                 // 14 BL
+  "Acı çektiğimde benden acı çeken insanlara sempatiyle yaklaşmaya çalışırım.",                            // 15 OI
+  "Hayatımda önemli şeyleri başaramadığımda kendimi küçümseme eğilimdeyim.",                              // 16 OY-R
+  "Hayal kırıklığı yaratan bir şey olduğunda ya da yetersiz hissedersem, diğer insanların da böyle deneyimler yaşadığını düşünürüm.", // 17 OI
+  "Yoğun duygusal sıkıntı yaşadığımda, durumu sakin bir şekilde görmek için elimden geleni yaparım.",     // 18 BL
+  "Üzüldüğümde, ihtiyacım olan ilgiyi ve şefkati kendime göstermeye çalışırım.",                          // 19 OK
+  "Güçlü olumsuz duygular hissedersem, duygularımın beni ele geçirmesine izin veririm.",                  // 20 AO-R
+  "Hayatımın zor dönemlerinde kendime karşı sert davranırım.",                                             // 21 OY-R
+  "Bir şey beni üzüyorsa sakin durmaya çalışırım.",                                                       // 22 BL
+  "Başarısız olduğumda yeterli olmadığımı düşünürüm.",                                                    // 23 YA-R
+  "Hayal kırıklığı yaratan bir şey olduğunda ya da yetersiz hissedersem, diğer insanların da başarısızlık yaşadığını hatırlarım.", // 24 OI
+  "Üzgün olduğumda bunun abartılı olduğunu düşünürüm.",                                                   // 25 AO-R
+  "Bir şeyi başaramadığımda kendimi şefkatle sarabilmek zorlaşır."                                        // 26 YA-R
+];
+// 0-based; R=reverse (6-v for 1-5 scale)
+const SCS_SUBS = [
+  {name:'Öz-Nezaket',          color:'#D46080', idx:[1,4,7,10,18],  rev:[]},
+  {name:'Öz-Yargılama',        color:'#C04040', idx:[0,9,12,15,20], rev:[0,9,12,15,20]},
+  {name:'Ortak İnsanlık',      color:'#6080C0', idx:[2,8,14,16,23], rev:[]},
+  {name:'Yalıtılmışlık',       color:'#906090', idx:[6,22,25],      rev:[6,22,25]},
+  {name:'Bilinçlilik',         color:'#40A080', idx:[3,11,13,17,21],rev:[]},
+  {name:'Aşırı Özdeşleşme',    color:'#C07030', idx:[5,19,24],      rev:[5,19,24]}
+];
+
+function renderSCS(){
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki ifadeleri okuyunuz ve zor zamanlarda kendinize <strong>genellikle</strong> nasıl davrandığınızı belirtin.';
+  document.getElementById('scaleLabels').innerHTML = `<div class="scale-labels-box"><h4>Yanıt Ölçeği</h4>
+    <div class="scale-item"><div class="scale-num">1</div><span>Hemen hiçbir zaman</span></div>
+    <div class="scale-item"><div class="scale-num">2</div><span>Nadiren</span></div>
+    <div class="scale-item"><div class="scale-num">3</div><span>Bazen</span></div>
+    <div class="scale-item"><div class="scale-num">4</div><span>Çoğunlukla</span></div>
+    <div class="scale-item"><div class="scale-num">5</div><span>Hemen her zaman</span></div>
+  </div>`;
+  const c=document.getElementById('questionsContainer'); c.innerHTML='';
+  if(!answers.scs) answers.scs={};
+  SCS_Q.forEach((text,qi)=>{
+    const saved=answers.scs[qi];
+    const opts=[1,2,3,4,5].map(v=>`<div class="s-opt${saved===v?' selected':''}" onclick="selSCS(${qi},${v},this)"><span class="sv">${v}</span></div>`).join('');
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='scs_q_'+qi;
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${text}</div><div class="schema-options" style="grid-template-columns:repeat(5,1fr)">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selSCS(qi,v,el){ answers.scs=answers.scs||{}; answers.scs[qi]=v; markAnswered('scs_q_'+qi,el,'.s-opt'); }
+
+function buildSCSResult(){
+  const ans=answers.scs||{};
+  const revSet=new Set([0,5,6,9,12,15,19,20,22,24,25]);
+  function sc(qi){ const v=ans[qi]||3; return revSet.has(qi)?(6-v):v; }
+  const subs=SCS_SUBS.map(s=>{
+    let sum=0; s.idx.forEach(i=>sum+=sc(i));
+    const avg=sum/s.idx.length;
+    return{...s,avg};
+  });
+  // Toplam öz-şefkat: pozitif alt ölçekler - negatif alt ölçekler + 3 (normalize)
+  const posAvg=(subs[0].avg+subs[2].avg+subs[4].avg)/3;
+  const negAvg=(subs[1].avg+subs[3].avg+subs[5].avg)/3;
+  const total=((posAvg+negAvg)/2).toFixed(2);
+  const lv=total>=3.5?'Yüksek Öz-Şefkat':total>=2.5?'Orta Öz-Şefkat':'Düşük Öz-Şefkat';
+  const lc=total>=3.5?'#3A9A5A':total>=2.5?'#B07520':'#C05020';
+  const rows=subs.map(s=>{
+    const pct=((s.avg-1)/4*100).toFixed(0);
+    return `<tr><td>${s.name}</td><td>${s.avg.toFixed(2)}</td>
+      <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${s.color}"></div></div></td></tr>`;
+  }).join('');
+  return `<div class="result-card">
+    <h3>🤍 Öz-Şefkat Ölçeği
+      <span class="r-badge" style="background:${lc}20;color:${lc}">${lv}</span>
+    </h3>
+    <div class="score-display" style="margin-bottom:16px">
+      <div class="score-circle" style="background:${lc}20;border:3px solid ${lc};color:${lc}">
+        <span class="sc-num" style="font-size:1.3rem">${total}</span><span class="sc-lbl">/ 5</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="sbt"><div class="sbf" style="width:${((total-1)/4*100).toFixed(0)}%;background:${lc}"></div></div>
+        <div class="s-sev" style="color:${lc}">${lv}</div>
+        <div class="s-range">Kesme: &lt;2.5 Düşük | 2.5–3.5 Orta | &gt;3.5 Yüksek</div>
+      </div>
+    </div>
+    <table class="s-table">
+      <thead><tr><th>Alt Ölçek</th><th>Ortalama</th><th>Düzey</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// =======================================================================
+// RSE – Rosenberg Öz-Saygı Ölçeği (10 madde)
+// Rosenberg (1965) — Türkçe: Çuhadaroğlu (1986)
+// Ters puanlanan: 1,2,4,6,7 (0-tabanlı: 1,2,4,6,7 → maddeler 2,3,5,7,8)
+// Ölçek: 0=Kesinlikle katılıyorum → 3=Kesinlikle katılmıyorum (sonra dönüştür)
+// Burada 1–4 kullanıyoruz (1=K.Katılmıyorum, 4=K.Katılıyorum)
+// =======================================================================
+const RSE_Q = [
+  "Kendimin en azından diğer insanlar kadar değerli olduğumu hissediyorum.",     // 1  (+)
+  "Hiçbir işe yaramadığımı düşünüyorum.",                                        // 2  (-) R
+  "Birçok iyi özelliğim olduğunu düşünüyorum.",                                  // 3  (+)
+  "Çoğu insan kadar bir şeyler yapabileceğimi düşünüyorum.",                     // 4  (+)
+  "Övünecek pek fazla bir şeyim olmadığını hissediyorum.",                       // 5  (-) R
+  "Kendimden olumlu düşünüyorum.",                                               // 6  (+)
+  "Genel olarak kendimden memnunum.",                                            // 7  (+)
+  "Kendime daha fazla saygı duyabilmeyi isterdim.",                              // 8  (-) R
+  "Zaman zaman kendimin işe yaramaz olduğunu hissediyorum.",                     // 9  (-) R
+  "Bazen hiç iyi olmadığımı düşünüyorum."                                        // 10 (-) R
+];
+const RSE_REV = new Set([1,4,7,8,9]); // 0-based negative items
+
+function renderRSE(){
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki ifadeleri okuyunuz ve kendinizle ilgili ne ölçüde katıldığınızı belirtiniz.';
+  document.getElementById('scaleLabels').innerHTML = `<div class="scale-labels-box"><h4>Yanıt Ölçeği</h4>
+    <div class="scale-item"><div class="scale-num">1</div><span>Kesinlikle katılmıyorum</span></div>
+    <div class="scale-item"><div class="scale-num">2</div><span>Katılmıyorum</span></div>
+    <div class="scale-item"><div class="scale-num">3</div><span>Katılıyorum</span></div>
+    <div class="scale-item"><div class="scale-num">4</div><span>Kesinlikle katılıyorum</span></div>
+  </div>`;
+  const c=document.getElementById('questionsContainer'); c.innerHTML='';
+  if(!answers.rse) answers.rse={};
+  RSE_Q.forEach((text,qi)=>{
+    const saved=answers.rse[qi];
+    const opts=[1,2,3,4].map(v=>`<div class="s-opt${saved===v?' selected':''}" onclick="selRSE(${qi},${v},this)"><span class="sv">${v}</span></div>`).join('');
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='rse_q_'+qi;
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${text}</div><div class="schema-options" style="grid-template-columns:repeat(4,1fr)">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selRSE(qi,v,el){ answers.rse=answers.rse||{}; answers.rse[qi]=v; markAnswered('rse_q_'+qi,el,'.s-opt'); }
+
+function buildRSEResult(){
+  const ans=answers.rse||{};
+  let total=0;
+  for(let i=0;i<10;i++){
+    const v=ans[i]||1;
+    total+=RSE_REV.has(i)?(5-v):v;
+  }
+  let sev,color,badge;
+  if(total>=25){sev='Yüksek Öz-Saygı';color='#3A9A5A';badge='b-minimal';}
+  else if(total>=15){sev='Orta Öz-Saygı';color='#B07520';badge='b-mild';}
+  else{sev='Düşük Öz-Saygı';color='#C05020';badge='b-moderate';}
+  return `<div class="result-card">
+    <h3>🪞 Rosenberg Öz-Saygı Ölçeği <span class="r-badge ${badge}">${sev}</span></h3>
+    <div class="score-display">
+      <div class="score-circle" style="background:${color}20;border:3px solid ${color};color:${color}">
+        <span class="sc-num">${total}</span><span class="sc-lbl">/ 40</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="sbt"><div class="sbf" style="width:${(total/40*100).toFixed(0)}%;background:${color}"></div></div>
+        <div class="s-sev" style="color:${color}">${sev}</div>
+        <div class="s-range">Kesme Noktaları: 0–14 Düşük | 15–24 Orta | 25–40 Yüksek</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// =======================================================================
+// DERS – Duygu Düzenleme Güçlükleri Ölçeği (36 madde)
+// Gratz & Roemer (2004) — Türkçe: Rugancı & Gençöz (2010)
+// 6 alt ölçek (ters madde: 1,2,6,7,8,10,17,20,22,24,34 → 0-tabanlı)
+// Ölçek: 1=Hemen hiçbir zaman, 5=Hemen her zaman
+// =======================================================================
+const DERS_Q = [
+  "Duygularım hakkında netim.",                                                  // 1  R
+  "Duygularıma dikkat ederim.",                                                  // 2  R
+  "Olumsuz duygular yaşadığımda bunalmış hissederim.",                          // 3
+  "Olumsuz duygular yaşadığımda işleri halletmekte güçlük çekerim.",            // 4
+  "Olumsuz duygular yaşadığımda kendimi kontrol etmekte güçlük çekerim.",       // 5
+  "Olumsuz duygular yaşadığımda ruh halim değişebilir.",                        // 6  R
+  "Olumsuz duygular yaşadığımda ruh halimin değişeceğine inanırım.",            // 7  R
+  "Olumsuz duygular yaşarken davranışlarımı kontrol edebilirim.",               // 8  R
+  "Olumsuz duygular yaşadığımda ne yapacağımı bilirim.",                        // 9  R — bazı versiyonlarda + mad
+  "Olumsuz duygular yaşadığımda bu duygularla normal olarak başa çıkabilirim.", // 10 R
+  "Olumsuz duygular yaşadığımda kendime kızarım.",                              // 11
+  "Olumsuz duygular yaşadığımda bundan utanç duyarım.",                        // 12
+  "Olumsuz duygular yaşadığımda zayıf biri olduğumu düşünürüm.",               // 13
+  "Olumsuz duygular yaşadığımda bunları hissetmemek için yapabileceğim hiçbir şey olmadığını düşünürüm.", // 14
+  "Olumsuz duygular yaşadığımda bir süre bu duyguyla kalmaya devam ederim.",   // 15
+  "Olumsuz duygular yaşadığımda ne hissettiğimi bilmekte güçlük çekerim.",     // 16
+  "Olumsuz duygular yaşadığımda hislerim konusunda netim.",                    // 17 R
+  "Olumsuz duygular yaşadığımda konsantre olmakta güçlük çekerim.",            // 18
+  "Olumsuz duygular yaşadığımda ne yapmam gerektiğini bulmakta güçlük çekerim.", // 19
+  "Olumsuz duygular yaşadığımda işlere katılmaya devam edebilirim.",           // 20 R
+  "Olumsuz duygular yaşadığımda kendimden utanırım.",                          // 21
+  "Olumsuz duygular yaşadığımda insanların beni bu hislerden kurtarmak için yapabileceği bir şey olmadığını bilirim.", // 22 R
+  "Olumsuz duygular yaşadığımda bunalmış hissederim.",                         // 23
+  "Olumsuz duygular yaşadığımda bir süre bu duyguyu kontrol altına alabilirim.", // 24 R
+  "Olumsuz duygular yaşadığımda kendimi kötü bir insan gibi hissederim.",      // 25
+  "Olumsuz duygular yaşadığımda söylediğim ya da yaptığım şeyler için kendimi suçlarım.", // 26
+  "Olumsuz duygular yaşadığımda duygu düzenleme stratejilerinin işe yaradığına inanmakta güçlük çekerim.", // 27
+  "Olumsuz duygular yaşadığımda duyguya katılmayabileceğimi hissederim.",      // 28
+  "Olumsuz duygular yaşadığımda bu duyguları değiştirmem gerektiğini hissederim.", // 29
+  "Olumsuz duygular yaşadığımda düşüncelerim bu duyguya odaklanmaktadır.",     // 30
+  "Olumsuz duygular yaşadığımda kötü hissetmem çok uzun süre devam eder.",    // 31
+  "Olumsuz duygular yaşadığımda başkalarına kızarım.",                         // 32
+  "Olumsuz duygular yaşadığımda bu duygunun geçmesini beklemek zorunda kalırım.", // 33
+  "Olumsuz duygular yaşadığımda ne hissettiğimden haberdar olmaya zaman ayırırım.", // 34 R
+  "Olumsuz duygular yaşadığımda bu duygunun devam etmesi çok uzun sürer.",    // 35
+  "Olumsuz duygular yaşadığımda duygularım boğucu hissettiriyor."             // 36
+];
+const DERS_REV = new Set([0,1,5,6,7,8,9,16,19,21,23,33]); // 0-based
+const DERS_SUBS = [
+  {name:'Kabul Etmeme',      color:'#C04040', idx:[10,11,12,20,24,25]},
+  {name:'Hedeflere Yönelik', color:'#C07030', idx:[3,17,18]},
+  {name:'Dürtü Kontrolü',    color:'#906090', idx:[4,7,8,22,27]},  // 8,9 R
+  {name:'Farkındalık',       color:'#5080B0', idx:[0,1,15,16,33]}, // 1,2,17,34 R
+  {name:'Stratejiler',       color:'#40A080', idx:[13,14,19,23,26]},
+  {name:'Netlik',            color:'#7070A0', idx:[6,7,9,27,29]}
+];
+
+function renderDERS(){
+  document.getElementById('invInstructions').innerHTML =
+    'Aşağıdaki ifadeler insanların <strong>olumsuz duygular yaşadığında</strong> genellikle nasıl hissettiklerini ya da davrandıklarını tanımlamaktadır. Her ifadenin sizin için ne sıklıkla geçerli olduğunu belirtiniz.';
+  document.getElementById('scaleLabels').innerHTML = `<div class="scale-labels-box"><h4>Yanıt Ölçeği</h4>
+    <div class="scale-item"><div class="scale-num">1</div><span>Hemen hiçbir zaman (%0–10)</span></div>
+    <div class="scale-item"><div class="scale-num">2</div><span>Bazen (%11–35)</span></div>
+    <div class="scale-item"><div class="scale-num">3</div><span>Yaklaşık yarısında (%36–65)</span></div>
+    <div class="scale-item"><div class="scale-num">4</div><span>Çoğunlukla (%66–90)</span></div>
+    <div class="scale-item"><div class="scale-num">5</div><span>Hemen her zaman (%91–100)</span></div>
+  </div>`;
+  const c=document.getElementById('questionsContainer'); c.innerHTML='';
+  if(!answers.ders) answers.ders={};
+  DERS_Q.forEach((text,qi)=>{
+    const saved=answers.ders[qi];
+    const opts=[1,2,3,4,5].map(v=>`<div class="s-opt${saved===v?' selected':''}" onclick="selDERS(${qi},${v},this)"><span class="sv">${v}</span></div>`).join('');
+    const card=mkEl('div','q-card'+(saved!==undefined?' answered':''));
+    card.id='ders_q_'+qi;
+    card.innerHTML=`<div class="q-num">MADDE ${qi+1}</div><div class="q-text">${text}</div><div class="schema-options" style="grid-template-columns:repeat(5,1fr)">${opts}</div>`;
+    c.appendChild(card);
+  });
+}
+function selDERS(qi,v,el){ answers.ders=answers.ders||{}; answers.ders[qi]=v; markAnswered('ders_q_'+qi,el,'.s-opt'); }
+
+function buildDERSResult(){
+  const ans=answers.ders||{};
+  function sc(qi){ const v=ans[qi]||1; return DERS_REV.has(qi)?(6-v):v; }
+  let total=0; for(let i=0;i<36;i++) total+=sc(i);
+  const lv=total<=72?'Düşük Güçlük':total<=108?'Orta Düzey Güçlük':'Yüksek Güçlük';
+  const lc=total<=72?'#3A9A5A':total<=108?'#B07520':'#C05020';
+  const subs=DERS_SUBS.map(s=>{
+    let sum=0; s.idx.forEach(i=>sum+=sc(i));
+    return{...s,avg:sum/s.idx.length};
+  });
+  const rows=subs.map(s=>{
+    const pct=((s.avg-1)/4*100).toFixed(0);
+    const lc2=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+    return `<tr><td>${s.name}</td><td>${s.avg.toFixed(1)}</td>
+      <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${s.color}"></div></div></td>
+      <td style="color:${lc2};font-weight:600">${pct>66?'Yüksek':pct>33?'Orta':'Düşük'}</td></tr>`;
+  }).join('');
+  return `<div class="result-card">
+    <h3>🌊 Duygu Düzenleme Güçlükleri Ölçeği
+      <span class="r-badge" style="background:${lc}20;color:${lc}">${lv}</span>
+    </h3>
+    <div class="score-display" style="margin-bottom:16px">
+      <div class="score-circle" style="background:${lc}20;border:3px solid ${lc};color:${lc}">
+        <span class="sc-num">${total}</span><span class="sc-lbl">/ 180</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="sbt"><div class="sbf" style="width:${(total/180*100).toFixed(0)}%;background:${lc}"></div></div>
+        <div class="s-sev" style="color:${lc}">${lv}</div>
+        <div class="s-range">Kesme: ≤72 Düşük | 73–108 Orta | ≥109 Yüksek Güçlük</div>
+      </div>
+    </div>
+    <table class="s-table">
+      <thead><tr><th>Alt Ölçek</th><th>Ort.</th><th>Düzey</th><th>Değerlendirme</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function markAnswered(cardId, el, selector){
+  const card=document.getElementById(cardId);
+  card.classList.add('answered');
+  card.classList.remove('missing');
+  card.querySelectorAll(selector).forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ---- NEXT STEP ----
+function nextStep() {
+  const invIdx = queue[queueIdx];
+  const invKey = INV_META[invIdx].id;
+  const totalQ = {bdi:21,bai:21,ysq:90,smo:113,ctq:28,scs:26,rse:10,ders:36}[invKey];
+  const ans = answers[invKey]||{};
+  const missing=[];
+  for(let i=0;i<totalQ;i++) if(ans[i]===undefined) missing.push(i);
+
+  if(missing.length>0){
+    showEl('unansweredMsg');
+    // highlight missing
+    missing.forEach(i=>{
+      const el=document.getElementById(invKey+'_q_'+i);
+      if(el) el.classList.add('missing');
+    });
+    const first=document.getElementById(invKey+'_q_'+missing[0]);
+    if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  hideEl('unansweredMsg');
+  completedInvs.push(invIdx);
+  showSingleResult(invIdx);
+}
+
+// =====================================================================
+// SINGLE RESULT SCREEN
+// =====================================================================
+function showSingleResult(invIdx) {
+  const meta = INV_META[invIdx];
+  document.getElementById('srTitle').textContent = meta.title + ' – Sonuçlar';
+  document.getElementById('srSubtitle').textContent = clientInfo.name + (clientInfo.age?', '+clientInfo.age+' yaş':'') + ' • ' + clientInfo.date;
+
+  // render result
+  document.getElementById('srContent').innerHTML = buildResultHTML(invIdx);
+
+  // next banner or finish
+  const remaining = queue.slice(queueIdx+1);
+  if(remaining.length>0){    const nextMeta = INV_META[remaining[0]];
+    document.getElementById('srNextBanner').innerHTML = `
+      <div class="next-inv-banner">
+        <div>
+          <h4>${nextMeta.icon} Sıradaki: ${nextMeta.title}</h4>
+          <p>${nextMeta.subtitle} • Devam etmek için butona tıklayın</p>
+        </div>
+        <button class="btn btn-white" onclick="goNextInventory()">Devam Et →</button>
+      </div>`;
+    document.getElementById('srEmailSection').innerHTML = buildEmailSectionHTML('sr');
+    prefillEmailFromClient('sendEmailInputSr');
+  } else {
+    // last one: show "Tüm Sonuçları Gör"
+    document.getElementById('srNextBanner').innerHTML = `
+      <div class="next-inv-banner">
+        <div>
+          <h4>🎉 Tüm envanterler tamamlandı!</h4>
+          <p>Tüm sonuçlarınızı birlikte görmek için butona tıklayın.</p>
+        </div>
+        <button class="btn btn-white" onclick="showAllResults()">Tüm Sonuçları Gör →</button>
+      </div>`;
+    document.getElementById('srEmailSection').innerHTML = buildEmailSectionHTML('sr');
+    prefillEmailFromClient('sendEmailInputSr');
+  }
+
+  updateProgress2(invIdx);
+  showScreen('screenSingleResult');
+  window.scrollTo(0,0);
+}
+
+function updateProgress2(invIdx){
+  const done = completedInvs.length;
+  const total = queue.length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+  document.getElementById('progressText').textContent = INV_META[invIdx].title + ' tamamlandı';
+}
+
+function goNextInventory(){
+  queueIdx++;
+  goToInventory(queue[queueIdx]);
+}
+
+function buildEmailSectionHTML(prefix){
+  return `<div class="email-section">
+    <h3>📧 Bu Sonucu E-postanıza Gönderin</h3>
+    <p>Bu envanterin sonucunu hemen e-posta ile gönderebilirsiniz.</p>
+    <div class="email-row">
+      <input type="email" id="sendEmailInput${prefix}" placeholder="E-posta adresiniz">
+      <button class="btn btn-success" onclick="sendEmail('sendEmailInput${prefix}','emailSuccess${prefix}','copySuccess${prefix}')">Gönder</button>
+    </div>
+    <div class="notice-box">📌 "Gönder" butonuna tıklandığında e-posta uygulamanız açılır. Açılmazsa <strong>"Metni Kopyala"</strong> butonunu kullanın.</div>
+    <div style="margin-top:10px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="copyResults('copySuccess${prefix}')">📋 Metni Kopyala</button>
+    </div>
+    <div class="alert-msg alert-success" id="emailSuccess${prefix}">✓ E-posta uygulamanız açıldı.</div>
+    <div class="alert-msg alert-success" id="copySuccess${prefix}">✓ Panoya kopyalandı!</div>
+  </div>`;
+}
+
+const THERAPIST_EMAIL = 'varoluscupsk@gmail.com';
+
+function prefillEmailFromClient(inputId){
+  const el=document.getElementById(inputId);
+  if(el) el.value = THERAPIST_EMAIL;
+}
+
+// =====================================================================
+// ALL RESULTS SCREEN
+// =====================================================================
+function showAllResults(){
+  saveSession(); // localStorage'a kaydet
+  document.getElementById('allResultsName').textContent =
+    clientInfo.name + (clientInfo.age?', '+clientInfo.age+' yaş':'') + ' • ' + clientInfo.date;
+
+  let html='';
+  completedInvs.forEach(invIdx=>{ html+=buildResultHTML(invIdx); });
+  document.getElementById('allResultsContent').innerHTML=html;
+
+  document.getElementById('progressFill').style.width='100%';
+  document.getElementById('progressPct').textContent='100%';
+  document.getElementById('progressText').textContent='Tamamlandı';
+
+  prefillEmailFromClient('sendEmailInput2');
+  showScreen('screenAllResults');
+  window.scrollTo(0,0);
+}
+
+// =====================================================================
+// RESULT HTML BUILDER
+// =====================================================================
+function buildResultHTML(invIdx){
+  const invKey = INV_META[invIdx].id;
+  if(invKey==='bdi') return buildBDIResult();
+  if(invKey==='bai') return buildBAIResult();
+  if(invKey==='ysq') return buildYSQResult();
+  if(invKey==='smo') return buildSMOResult();
+  if(invKey==='ctq') return buildCTQResult();
+  if(invKey==='scs') return buildSCSResult();
+  if(invKey==='rse') return buildRSEResult();
+  if(invKey==='ders') return buildDERSResult();
+  return '';
+}
+
+function buildBDIResult(){
+  const ans=answers.bdi||{};
+  let total=0; for(let i=0;i<21;i++) total+=(ans[i]||0);
+  let sev,color,badge;
+  if(total<=13){sev='Minimal Depresyon';color='#3A9A5A';badge='b-minimal';}
+  else if(total<=19){sev='Hafif Depresyon';color='#B07520';badge='b-mild';}
+  else if(total<=28){sev='Orta Düzey Depresyon';color='#C05020';badge='b-moderate';}
+  else{sev='Ağır Depresyon';color='#B02020';badge='b-severe';}
+  return `<div class="result-card">
+    <h3>😔 Beck Depresyon Ölçeği <span class="r-badge ${badge}">${sev}</span></h3>
+    <div class="score-display">
+      <div class="score-circle" style="background:${color}20;border:3px solid ${color};color:${color}">
+        <span class="sc-num">${total}</span><span class="sc-lbl">/ 63</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="sbt"><div class="sbf" style="width:${(total/63*100).toFixed(0)}%;background:${color}"></div></div>
+        <div class="s-sev" style="color:${color}">${sev}</div>
+        <div class="s-range">Kesme Noktaları: 0–13 Minimal | 14–19 Hafif | 20–28 Orta | 29+ Ağır</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildBAIResult(){
+  const ans=answers.bai||{};
+  let total=0; for(let i=0;i<21;i++) total+=(ans[i]||0);
+  let sev,color,badge;
+  if(total<=7){sev='Minimal Anksiyete';color='#3A9A5A';badge='b-minimal';}
+  else if(total<=15){sev='Hafif Anksiyete';color='#B07520';badge='b-mild';}
+  else if(total<=25){sev='Orta Düzey Anksiyete';color='#C05020';badge='b-moderate';}
+  else{sev='Ağır Anksiyete';color='#B02020';badge='b-severe';}
+  return `<div class="result-card">
+    <h3>😰 Beck Anksiyete Ölçeği <span class="r-badge ${badge}">${sev}</span></h3>
+    <div class="score-display">
+      <div class="score-circle" style="background:${color}20;border:3px solid ${color};color:${color}">
+        <span class="sc-num">${total}</span><span class="sc-lbl">/ 63</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="sbt"><div class="sbf" style="width:${(total/63*100).toFixed(0)}%;background:${color}"></div></div>
+        <div class="s-sev" style="color:${color}">${sev}</div>
+        <div class="s-range">Kesme Noktaları: 0–7 Minimal | 8–15 Hafif | 16–25 Orta | 26+ Ağır</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// YSQ şema açıklamaları
+const YSQ_DESC = {
+  "Başarısızlık": "Kişi, kendisini iş, okul veya önemli yaşam alanlarında yetersiz ve başarısız olarak algılar. Başkalarıyla kıyaslandığında daha az zeki, yetenekli ya da başarılı olduğuna inanır. Bu şema çoğunlukla özgüven eksikliği, erteleme ve başlamaktan kaçınma davranışları olarak kendini gösterir.",
+  "Bağımlılık": "Kişi, günlük kararları alırken ya da yeni durumlarla başa çıkarken başkalarına aşırı ihtiyaç duyar. Kendi başına yeteceğine dair güvenden yoksundur. Bu şema bağımlı ilişki örüntüleri ve özerkliği engelleme eğilimi ile ilişkilidir.",
+  "Boyun Eğicilik": "Kişi, çatışmadan kaçınmak ya da reddedilmemek için kendi ihtiyaç ve duygularını sürekli bastırır; başkalarının isteklerine boyun eğer. Uzun vadede bastırılmış öfke ve içerleme bu şemanın tipik sonuçlarıdır.",
+  "İç İçelik": "Kişi, anne-baba ya da önemli bir yakını ile duygusal olarak aşırı iç içedir; bağımsız bir kimlik geliştirmekte zorlanır. Kendi hayatını yaşamak yerine ilişkinin sınırlarını aşındıran bir yapışıklık söz konusudur.",
+  "Terk Edilme": "Kişi, önem verdiği insanların onu terk edeceğine ya da ayrılacağına dair derin ve kronik bir kaygı taşır. Bu kaygı; ilişkilerde aşırı yapışma, kıskançlık ya da tam tersine bağlanmaktan kaçınma biçiminde görülebilir.",
+  "Duygusal Yoksunluk": "Kişi, hayatı boyunca ihtiyaç duyduğu duygusal ilgi, sıcaklık ve anlayışı yeterince alamadığına inanır. Başkalarının gerçekten önem vereceğine dair umudu zayıftır; bu durum yalnızlık ve içe kapanma ile kendini gösterir.",
+  "Sosyal İzolasyon": "Kişi, diğer insanlardan temelden farklı ve topluma ait olmayan biri olarak kendini görür. Gruba dahil olamama, yalnızlık ve dışlanma hissi bu şemanın belirgin özelliğidir.",
+  "Duyguları Bastırma": "Kişi, duygularını -özellikle olumlu olanları- başkalarına ifade etmeyi utanç verici ya da zayıflık işareti olarak algılar. Bu şema duygusal soğukluk, içe dönüklük ve ilişkilerde mesafe ile kendini gösterir.",
+  "Kusurluluk": "Kişi, özünde kusurlu, yetersiz ya da sevilmeyi hak etmeyen biri olduğuna inanır. Gerçek benliğinin ortaya çıkmasından korkar; bu nedenle kendini saklar, utanç duyar ve samimi yakınlıktan kaçınır.",
+  "Büyüklenmecilik": "Kişi, olağan sınırlamaların kendisi için geçerli olmadığına inanır ve diğerlerinden üstün olduğu hissini taşır. Empati güçlüğü, kurallara uymama ve kontrol ihtiyacı bu şemanın tipik özellikleridir.",
+  "Statü Arayıcılık": "Kişi, değerini başkalarının onayına, başarıya, statüye ya da dış görünüşe bağlar. İçsel bir değerlilik duygusu geliştirmekte zorlanır; sürekli dışarıdan onaylanma ihtiyacı hisseder.",
+  "Yetersiz Özdenetim": "Kişi, duygu ve dürtülerini düzenlemekte, hayal kırıklığına tahammül etmekte ve sıkıcı görevleri tamamlamakta güçlük çeker. Anlık doyumu erteleyememe ve kolay pes etme bu şemanın öne çıkan yönleridir.",
+  "Ekonomik Dayanıksızlık": "Kişi, maddi açıdan her an iflas edeceğine ya da yoksul duruma düşeceğine dair kronik ve gerçekçi olmayan bir endişe taşır. Bu kaygı gerçek finansal durumla orantısız biçimde yoğun yaşanır.",
+  "Kuşkuculuk": "Kişi, diğer insanların art niyet taşıdığına ve fırsatını bulursa zarar vereceğine inanır. Güven kurmakta ciddi güçlük çeker; ilişkilerde sürekli tetikte ve savunmacı bir tutum sergiler.",
+  "Kendini Feda": "Kişi, başkalarının ihtiyaçlarını kendi ihtiyaçlarının önünde tutarak sürekli vermek zorunda olduğunu hisseder. Kendi sınırlarını korumakta ve 'hayır' demekte büyük güçlük çeker; bu durum zamanla tükenmeye yol açar.",
+  "Cezalandırıcılık": "Kişi, hataların -hem kendi hem de başkalarının- acımasızca cezalandırılması gerektiğine inanır. Kendine ve çevresine karşı aşırı katı, affetmez ve talepkâr bir tutum söz konusudur.",
+  "Dayanıksızlık / Karamsarlık": "Kişi, olumlu şeylerin sürmeyeceğine, her an kötü bir şeyin olabileceğine ve en kötü senaryonun gerçekleşeceğine dair kronik bir beklenti taşır. Bu şema süregelen kaygı, aşırı tetikte olma ve iyimserliği engelleme ile kendini gösterir."
+};
+
+function buildYSQResult(){
+  const ans=answers.ysq||{};
+  const scores = YSQ_SCHEMAS.map(s=>{
+    let sum=0; s.idx.forEach(i=>sum+=(ans[i]||1));
+    return {...s, avg:sum/s.idx.length};
+  });
+  const sorted=[...scores].sort((a,b)=>b.avg-a.avg);
+  // Sadece orta ve yüksek şemalar için açıklama göster
+  const highSchemas = sorted.filter(s=>((s.avg-1)/5*100)>33);
+  const rows=scores.map(s=>{
+    const pct=((s.avg-1)/5*100).toFixed(0);
+    const lv=pct>66?'Yüksek':pct>33?'Orta':'Düşük';
+    const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+    const desc = pct>33 ? `<div style="font-size:.73rem;color:#555;line-height:1.55;padding:6px 8px;background:#f8f8f8;border-radius:6px;margin-top:4px">${YSQ_DESC[s.name]||''}</div>` : '';
+    return `<tr><td colspan="4" style="padding:0"><div style="padding:9px 10px;border-bottom:1px solid var(--light-gray)">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="flex:1;font-size:.82rem;font-weight:${pct>33?'600':'400'}">${s.name}</span>
+        <span style="font-size:.8rem;color:#888">${s.avg.toFixed(1)}</span>
+        <div class="mini-bar" style="width:80px"><div class="mini-bar-fill" style="width:${pct}%;background:${s.color}"></div></div>
+        <span style="font-size:.75rem;font-weight:600;color:${lc};min-width:42px;text-align:right">${lv}</span>
+      </div>
+      ${desc}
+    </div></td></tr>`;
+  }).join('');
+  return `<div class="result-card">
+    <h3>🧩 Young Şema Ölçeği</h3>
+    <p style="font-size:.8rem;color:var(--mid-gray);margin-bottom:14px">
+      <strong>En yüksek 5 şema:</strong> ${sorted.slice(0,5).map(s=>s.name).join(' • ')}
+    </p>
+    <p style="font-size:.75rem;color:var(--mid-gray);margin-bottom:12px">Orta ve yüksek düzeydeki şemalar için kısa açıklamalar gösterilmektedir.</p>
+    <table class="s-table" style="border-collapse:collapse;width:100%">
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// SMÖ mod açıklamaları
+const SMO_DESC = {
+  "İncinmiş Çocuk Modu": "Kişi, derin bir yalnızlık, terk edilmişlik, utanç ya da aşağılanma hissiyle bunalmış hisseder. Bu mod genellikle erken dönemde karşılanmamış temel ihtiyaçların izlerini taşır ve çaresizlik ile acı duygusunu öne çıkarır.",
+  "Kızgın Çocuk Modu": "Kişi, haksızlığa ya da ihtiyaçlarının karşılanmamasına karşı yoğun öfke ve hayal kırıklığı duyar. Bu öfke çoğunlukla çocuksu bir biçimde, orantısız ve ani patlamalar şeklinde kendini gösterir.",
+  "Mutlu Çocuk Modu": "Kişi, kendiliğinden neşe, güven ve bağlılık hisseder. Bu sağlıklı mod, temel ihtiyaçların yeterince karşılandığını gösterir; oyunculuk, merak ve açıklıkla ilişkilidir.",
+  "Dürtüsel Çocuk Modu": "Kişi, sonuçlarını düşünmeden anlık dürtülere göre davranır. Beklemeye ya da hayal kırıklığına tahammülü azdır; bu mod dürtüsel kararlar ve ilişkilerde çabuk pes etme ile kendini gösterir.",
+  "Disiplinsiz Çocuk Modu": "Kişi, can sıkıcı ya da rutin görevleri tamamlamakta ciddi güçlük çeker ve kolayca vazgeçer. Sorumluluk almaktan kaçınma ve erteleme bu modun belirgin özellikleridir.",
+  "Öfkeli Çocuk Modu": "Kişi, ihtiyaçlarının karşılanmamasına ya da haksızlığa karşı kontrolsüz ve yoğun öfke patlamaları yaşar. Bu mod çoğunlukla fiziksel ya da sözlü saldırganlık biçiminde kendini gösterir.",
+  "Uyumlu Teslimci Modu": "Kişi, çatışmadan kaçınmak için kendi ihtiyaçlarını ve duygularını bastırarak başkalarına boyun eğer. Reddedilme ya da ceza korkusuyla şekillenen bu mod, uzun vadede öfke ve tükenmişliğe zemin hazırlar.",
+  "Kopuk Korungan Modu": "Kişi, duygusal acıdan korunmak için hislerini ve başkalarıyla bağını keser; duygusal açıdan donuk ya da mesafeli görünür. Bu mod kısa vadede koruyucu işlev görse de ilişkileri ve farkındalığı engeller.",
+  "Kopuk Kendini Avutan Modu": "Kişi, iç sıkıntıdan kaçmak için aşırı çalışma, uyuşturucu, yeme, kumar ya da televizyon gibi uyarıcı ya da uyuşturucu aktivitelere yönelir. Bu mod duygularla yüzleşmeyi ertelemek için kullanılır.",
+  "Büyüklenmeci Modu": "Kişi, kendisini diğerlerinden üstün görür; kurallara uymak zorunda olmadığını, özel muameleyi hak ettiğini düşünür. Bu mod, altta yatan derin yetersizlik ya da utanç duygularına karşı bir savunma işlevi görebilir.",
+  "Zorbalık ve Saldırı Modu": "Kişi, başkalarını tehdit ederek, korkutarak ya da saldırarak güç elde etmeye çalışır. Bu mod genellikle kişinin güçsüz hissettiği durumlarla başa çıkma biçimi olarak ortaya çıkar.",
+  "Cezalandırıcı Ebeveyn Modu": "Kişi, iç seste sert, yargılayıcı ve cezalandırıcı bir ses duyar. Bu mod, kişiye erken dönemde yöneltilmiş acımasız eleştiri ve cezaların içselleştirilmesinden kaynaklanır; utanç ve öz-yıkımı besler.",
+  "Beklentili Ebeveyn Modu": "Kişi, içselleştirilmiş yüksek standartlar ve baskı altında sürekli daha fazlasını yapmak zorunda hisseder. Bu mod mükemmeliyetçilik, süregelen bir yetersizlik hissi ve dinlenememe ile kendini gösterir.",
+  "Sağlıklı Yetişkin Modu": "Kişi, duygularını dengeli biçimde işleyebilir, ihtiyaçlarını sağlıklı yollarla karşılayabilir ve diğer modları yönetebilir. Bu mod terapinin hedeflediği ve güçlendirilmek istenen işlevsel yapıyı temsil eder."
+};
+
+function buildSMOResult(){
+  const ans=answers.smo||{};
+  const scores=SMO_MODES.map(m=>{
+    let sum=0; m.qIdx.forEach(i=>sum+=(ans[i]||1));
+    return {...m, avg:sum/m.qIdx.length};
+  });
+  const sorted=[...scores].sort((a,b)=>b.avg-a.avg);
+  const rows=scores.map(s=>{
+    const pct=((s.avg-1)/5*100).toFixed(0);
+    const lv=pct>66?'Yüksek':pct>33?'Orta':'Düşük';
+    const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+    // Sağlıklı Yetişkin Modu yüksek = iyi
+    const isSaglikli = s.name==='Sağlıklı Yetişkin Modu';
+    const realLc = isSaglikli ? (pct>66?'#3A9A5A':pct>33?'#B07520':'#C05020') : lc;
+    const realLv = isSaglikli ? (pct>66?'Güçlü':pct>33?'Orta':'Zayıf') : lv;
+    const showDesc = isSaglikli ? pct < 66 : pct > 33;
+    const desc = showDesc ? `<div style="font-size:.73rem;color:#555;line-height:1.55;padding:6px 8px;background:#f8f8f8;border-radius:6px;margin-top:4px">${SMO_DESC[s.name]||''}</div>` : '';
+    return `<tr><td colspan="4" style="padding:0"><div style="padding:9px 10px;border-bottom:1px solid var(--light-gray)">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="flex:1;font-size:.82rem;font-weight:${showDesc?'600':'400'}">${s.name}</span>
+        <span style="font-size:.8rem;color:#888">${s.avg.toFixed(1)}</span>
+        <div class="mini-bar" style="width:80px"><div class="mini-bar-fill" style="width:${pct}%;background:${s.color}"></div></div>
+        <span style="font-size:.75rem;font-weight:600;color:${realLc};min-width:42px;text-align:right">${realLv}</span>
+      </div>
+      ${desc}
+    </div></td></tr>`;
+  }).join('');
+  return `<div class="result-card">
+    <h3>🔄 Şema Mod Ölçeği</h3>
+    <p style="font-size:.8rem;color:var(--mid-gray);margin-bottom:14px">
+      <strong>En baskın 5 mod:</strong> ${sorted.slice(0,5).map(s=>s.name).join(' • ')}
+    </p>
+    <p style="font-size:.75rem;color:var(--mid-gray);margin-bottom:12px">Belirgin düzeyde aktif olan modlar için kısa açıklamalar gösterilmektedir.</p>
+    <table class="s-table" style="border-collapse:collapse;width:100%">
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// =====================================================================
+// EMAIL / COPY
+// =====================================================================
+function buildEmailText(){
+  let b='PSİKOLOJİK DEĞERLENDİRME SONUÇLARI\n';
+  b+='=====================================\n';
+  b+=`Danışan: ${clientInfo.name}`;
+  if(clientInfo.age) b+=` | Yaş: ${clientInfo.age}`;
+  b+=` | Tarih: ${clientInfo.date}\n\n`;
+
+  completedInvs.forEach(invIdx=>{
+    const key=INV_META[invIdx].id;
+    const meta=INV_META[invIdx];
+    b+=`\n[ ${meta.title} ]\n`;
+    if(key==='bdi'){
+      const ans=answers.bdi||{}; let t=0; for(let i=0;i<21;i++) t+=(ans[i]||0);
+      const sev=t<=13?'Minimal':t<=19?'Hafif':t<=28?'Orta':'Ağır';
+      b+=`Toplam: ${t}/63 → ${sev} Depresyon\n`;
+    }
+    if(key==='bai'){
+      const ans=answers.bai||{}; let t=0; for(let i=0;i<21;i++) t+=(ans[i]||0);
+      const sev=t<=7?'Minimal':t<=15?'Hafif':t<=25?'Orta':'Ağır';
+      b+=`Toplam: ${t}/63 → ${sev} Anksiyete\n`;
+    }
+    if(key==='ysq'){
+      const ans=answers.ysq||{};
+      const sc=YSQ_SCHEMAS.map(s=>{let sum=0;s.idx.forEach(i=>sum+=(ans[i]||1));return{...s,avg:sum/s.idx.length};});
+      b+=`En yüksek 5 şema:\n`;
+      [...sc].sort((a,c)=>c.avg-a.avg).slice(0,5).forEach((s,i)=>b+=`  ${i+1}. ${s.name}: ${s.avg.toFixed(1)}/6\n`);
+      b+=`Tüm şemalar:\n`;
+      sc.forEach(s=>{const p=(s.avg-1)/5*100;b+=`  ${s.name}: ${s.avg.toFixed(1)} (${p>66?'Yüksek':p>33?'Orta':'Düşük'})\n`;});
+    }
+    if(key==='smo'){
+      const ans=answers.smo||{};
+      const sc=SMO_MODES.map(m=>{let s=0;m.qIdx.forEach(i=>s+=(ans[i]||1));return{...m,avg:s/m.qIdx.length};});
+      b+=`En baskın 5 mod:\n`;
+      [...sc].sort((a,c)=>c.avg-a.avg).slice(0,5).forEach((s,i)=>b+=`  ${i+1}. ${s.name}: ${s.avg.toFixed(1)}/6\n`);
+      b+=`Tüm modlar:\n`;
+      sc.forEach(s=>{const p=(s.avg-1)/5*100;b+=`  ${s.name}: ${s.avg.toFixed(1)} (${p>66?'Yüksek':p>33?'Orta':'Düşük'})\n`;});
+    }
+    if(key==='ctq'){
+      const ans=answers.ctq||{};
+      function ctqSc(qi){const v=ans[qi]||1;return CTQ_REV.has(qi)?(6-v):v;}
+      b+=`Alt ölçekler:\n`;
+      CTQ_SUBS.forEach(s=>{let sum=0;s.idx.forEach(i=>sum+=ctqSc(i));const avg=sum/s.idx.length;const lv=avg<=1.5?'Minimal':avg<=2.5?'Hafif-Orta':avg<=3.5?'Orta-Şiddetli':'Şiddetli';b+=`  ${s.name}: ${sum} puan → ${lv}\n`;});
+    }
+    if(key==='scs'){
+      const ans=answers.scs||{};
+      const revSet=new Set([0,5,6,9,12,15,19,20,22,24,25]);
+      function scsSc(qi){const v=ans[qi]||3;return revSet.has(qi)?(6-v):v;}
+      const subs=SCS_SUBS.map(s=>{let sum=0;s.idx.forEach(i=>sum+=scsSc(i));return{name:s.name,avg:sum/s.idx.length};});
+      const total=((subs[0].avg+subs[2].avg+subs[4].avg+subs[1].avg+subs[3].avg+subs[5].avg)/6).toFixed(2);
+      const lv=total>=3.5?'Yüksek':total>=2.5?'Orta':'Düşük';
+      b+=`Toplam Öz-Şefkat: ${total}/5 → ${lv}\n`;
+      subs.forEach(s=>b+=`  ${s.name}: ${s.avg.toFixed(2)}\n`);
+    }
+    if(key==='rse'){
+      const ans=answers.rse||{};
+      let t=0;for(let i=0;i<10;i++){const v=ans[i]||1;t+=RSE_REV.has(i)?(5-v):v;}
+      const lv=t>=25?'Yüksek Öz-Saygı':t>=15?'Orta Öz-Saygı':'Düşük Öz-Saygı';
+      b+=`Toplam: ${t}/40 → ${lv}\n`;
+    }
+    if(key==='ders'){
+      const ans=answers.ders||{};
+      function dersSc(qi){const v=ans[qi]||1;return DERS_REV.has(qi)?(6-v):v;}
+      let t=0;for(let i=0;i<36;i++) t+=dersSc(i);
+      const lv=t<=72?'Düşük Güçlük':t<=108?'Orta Düzey Güçlük':'Yüksek Güçlük';
+      b+=`Toplam: ${t}/180 → ${lv}\n`;
+      DERS_SUBS.forEach(s=>{let sum=0;s.idx.forEach(i=>sum+=dersSc(i));b+=`  ${s.name}: ${(sum/s.idx.length).toFixed(1)}\n`;});
+    }
+  });
+  b+='\nNOT: Bu sonuçlar profesyonel bir psikolog veya psikiyatrist tarafından değerlendirilmelidir.\n';
+  return b;
+}
+
+function sendEmail(inputId, successId, copyId){
+  const email=document.getElementById(inputId).value.trim();
+  if(!email){ alert('Lütfen e-posta adresinizi girin.'); return; }
+  const subject=encodeURIComponent(`Psikolojik Değerlendirme Sonuçları – ${clientInfo.name}`);
+  const body=encodeURIComponent(buildEmailText());
+  const a=document.createElement('a');
+  a.href=`mailto:${email}?subject=${subject}&body=${body}`;
+  a.target='_blank'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  document.getElementById(successId).classList.add('show');
+}
+
+function copyResults(successId){
+  const text=buildEmailText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>showCopySuccess(successId)).catch(()=>fbCopy(text,successId));
+  } else fbCopy(text,successId);
+}
+function fbCopy(text,successId){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  document.execCommand('copy'); document.body.removeChild(ta);
+  showCopySuccess(successId);
+}
+function showCopySuccess(id){
+  const el=document.getElementById(id);
+  if(el){ el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),4000); }
+}
+
+// =====================================================================
+// HISTORY  –  localStorage tabanlı oturum kaydı
+// =====================================================================
+const LS_KEY = 'psiko_history_v1';
+
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveHistory(arr) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e){}
+}
+
+/** Oturumu hesapla ve kaydet */
+function saveSession() {
+  const sessions = loadHistory();
+  const snapshot = { scores:{} };
+
+  completedInvs.forEach(invIdx => {
+    const key = INV_META[invIdx].id;
+    if (key==='bdi') {
+      const ans=answers.bdi||{}; let t=0; for(let i=0;i<21;i++) t+=(ans[i]||0);
+      snapshot.scores.bdi = { total:t, max:63,
+        sev: t<=13?'Minimal':t<=19?'Hafif':t<=28?'Orta':'Ağır' };
+    }
+    if (key==='bai') {
+      const ans=answers.bai||{}; let t=0; for(let i=0;i<21;i++) t+=(ans[i]||0);
+      snapshot.scores.bai = { total:t, max:63,
+        sev: t<=7?'Minimal':t<=15?'Hafif':t<=25?'Orta':'Ağır' };
+    }
+    if (key==='ysq') {
+      const ans=answers.ysq||{};
+      const sc=YSQ_SCHEMAS.map(s=>{let sum=0;s.idx.forEach(i=>sum+=(ans[i]||1));return{name:s.name,color:s.color,avg:sum/s.idx.length};});
+      snapshot.scores.ysq = { schemas: sc, top5: [...sc].sort((a,b)=>b.avg-a.avg).slice(0,5).map(s=>s.name) };
+    }
+    if (key==='smo') {
+      const ans=answers.smo||{};
+      const sc=SMO_MODES.map(m=>{let s=0;m.qIdx.forEach(i=>s+=(ans[i]||1));return{name:m.name,color:m.color,avg:s/m.qIdx.length};});
+      snapshot.scores.smo = { modes: sc, top5: [...sc].sort((a,b)=>b.avg-a.avg).slice(0,5).map(s=>s.name) };
+    }
+    if (key==='ctq') {
+      const ans=answers.ctq||{};
+      function ctqSc(qi){const v=ans[qi]||1;return CTQ_REV.has(qi)?(6-v):v;}
+      const subs=CTQ_SUBS.map(s=>{let sum=0;s.idx.forEach(i=>sum+=ctqSc(i));const avg=sum/s.idx.length;return{name:s.name,color:s.color,sum,avg};});
+      snapshot.scores.ctq = { subs };
+    }
+    if (key==='scs') {
+      const ans=answers.scs||{};
+      const revSet=new Set([0,5,6,9,12,15,19,20,22,24,25]);
+      function scsSc(qi){const v=ans[qi]||3;return revSet.has(qi)?(6-v):v;}
+      const subs=SCS_SUBS.map(s=>{let sum=0;s.idx.forEach(i=>sum+=scsSc(i));return{name:s.name,color:s.color,avg:sum/s.idx.length};});
+      const total=+(subs.reduce((a,s)=>a+s.avg,0)/subs.length).toFixed(2);
+      snapshot.scores.scs = { total, subs, lv:total>=3.5?'Yüksek':total>=2.5?'Orta':'Düşük' };
+    }
+    if (key==='rse') {
+      const ans=answers.rse||{};
+      let t=0;for(let i=0;i<10;i++){const v=ans[i]||1;t+=RSE_REV.has(i)?(5-v):v;}
+      snapshot.scores.rse = { total:t, max:40, lv:t>=25?'Yüksek':t>=15?'Orta':'Düşük' };
+    }
+    if (key==='ders') {
+      const ans=answers.ders||{};
+      function dersSc(qi){const v=ans[qi]||1;return DERS_REV.has(qi)?(6-v):v;}
+      let t=0;for(let i=0;i<36;i++) t+=dersSc(i);
+      const subs=DERS_SUBS.map(s=>{let sum=0;s.idx.forEach(i=>sum+=dersSc(i));return{name:s.name,color:s.color,avg:sum/s.idx.length};});
+      snapshot.scores.ders = { total:t, max:180, subs, lv:t<=72?'Düşük':t<=108?'Orta':'Yüksek' };
+    }
+  });
+
+  const session = {
+    id: Date.now(),
+    date: clientInfo.date || new Date().toLocaleDateString('tr-TR'),
+    ts: Date.now(),
+    name: clientInfo.name,
+    age: clientInfo.age || '',
+    completedInvs: [...completedInvs],
+    scores: snapshot.scores
+  };
+  sessions.unshift(session); // newest first
+  saveHistory(sessions);
+  saveToFirebase(session); // Firebase'e de kaydet
+}
+
+// ── SHOW HISTORY SCREEN ──
+function showHistoryScreen() {
+  renderHistory();
+  document.getElementById('compareSection').style.display='none';
+  showScreen('screenHistory');
+  window.scrollTo(0,0);
+}
+
+function renderHistory() {
+  const sessions = loadHistory();
+  const filter = (document.getElementById('historyFilterName')?.value||'').toLowerCase().trim();
+  const filtered = filter ? sessions.filter(s=>s.name&&s.name.toLowerCase().includes(filter)) : sessions;
+
+  const list = document.getElementById('historyList');
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state"><div class="es-icon">📭</div>
+      <p>${filter?'Bu isimle eşleşen kayıt bulunamadı.':'Henüz kaydedilmiş oturum yok.<br>Bir envanter doldurunca sonuçlar otomatik kaydedilir.'}</p></div>`;
+    return;
+  }
+
+  // Group by name
+  const grouped = {};
+  filtered.forEach(s=>{ const k=s.name||(s.id+''); if(!grouped[k]) grouped[k]=[]; grouped[k].push(s); });
+
+  let html='';
+  Object.entries(grouped).forEach(([name, list])=>{
+    list.forEach((s,si)=>{
+      const prev = list[si+1]; // older session
+      html += buildSessionCard(s, prev, si===0);
+    });
+  });
+  document.getElementById('historyList').innerHTML = html;
+}
+
+function buildSessionCard(s, prev, isLatest) {
+  // pill summary
+  let pills='';
+  const chipClass={bdi:'chip-bdi',bai:'chip-bai',ysq:'chip-ysq',smo:'chip-smo'};
+  if(s.scores.bdi) pills+=`<span class="session-pill chip-bdi">BDI: ${s.scores.bdi.total} (${s.scores.bdi.sev})</span>`;
+  if(s.scores.bai) pills+=`<span class="session-pill chip-bai">BAI: ${s.scores.bai.total} (${s.scores.bai.sev})</span>`;
+  if(s.scores.ysq) pills+=`<span class="session-pill chip-ysq">YSQ ✓</span>`;
+  if(s.scores.smo) pills+=`<span class="session-pill chip-smo">SMÖ ✓</span>`;
+  if(s.scores.ctq) pills+=`<span class="session-pill chip-ctq">CTQ ✓</span>`;
+  if(s.scores.scs) pills+=`<span class="session-pill chip-scs">SCS: ${s.scores.scs.total}/5 (${s.scores.scs.lv})</span>`;
+  if(s.scores.rse) pills+=`<span class="session-pill chip-rse">RSE: ${s.scores.rse.total}/40 (${s.scores.rse.lv})</span>`;
+  if(s.scores.ders) pills+=`<span class="session-pill chip-ders">DERS: ${s.scores.ders.total} (${s.scores.ders.lv})</span>`;
+
+  const latestBadge = isLatest ? '<span style="font-size:.68rem;background:var(--sage);color:#fff;padding:2px 8px;border-radius:10px;margin-left:8px;">Son Oturum</span>' : '';
+
+  // build detail body
+  let body='';
+
+  // BDI detail
+  if(s.scores.bdi){
+    const r=s.scores.bdi; const pct=(r.total/r.max*100).toFixed(0);
+    const color=r.sev==='Minimal'?'#3A9A5A':r.sev==='Hafif'?'#B07520':r.sev==='Orta'?'#C05020':'#B02020';
+    let deltaHtml='';
+    if(prev?.scores?.bdi){
+      const d=r.total-prev.scores.bdi.total;
+      const cls=d<0?'delta-up':d>0?'delta-down':'delta-neutral';
+      const arr=d<0?'▼':d>0?'▲':'─';
+      deltaHtml=`<span class="${cls}" style="font-size:.78rem;margin-left:8px;">${arr} ${Math.abs(d)} (önceki: ${prev.scores.bdi.total})</span>`;
+    }
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">😔 Beck Depresyon Ölçeği</strong>${deltaHtml}
+      <div class="score-display" style="margin-top:8px">
+        <div class="score-circle" style="width:58px;height:58px;background:${color}20;border:2.5px solid ${color};color:${color}">
+          <span class="sc-num" style="font-size:1.2rem">${r.total}</span><span class="sc-lbl">/${r.max}</span>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="sbt"><div class="sbf" style="width:${pct}%;background:${color}"></div></div>
+          <div class="s-sev" style="color:${color};font-size:.8rem">${r.sev} Depresyon</div>
+        </div>
+      </div></div>`;
+  }
+  // BAI detail
+  if(s.scores.bai){
+    const r=s.scores.bai; const pct=(r.total/r.max*100).toFixed(0);
+    const color=r.sev==='Minimal'?'#3A9A5A':r.sev==='Hafif'?'#B07520':r.sev==='Orta'?'#C05020':'#B02020';
+    let deltaHtml='';
+    if(prev?.scores?.bai){
+      const d=r.total-prev.scores.bai.total;
+      const cls=d<0?'delta-up':d>0?'delta-down':'delta-neutral';
+      const arr=d<0?'▼':d>0?'▲':'─';
+      deltaHtml=`<span class="${cls}" style="font-size:.78rem;margin-left:8px;">${arr} ${Math.abs(d)} (önceki: ${prev.scores.bai.total})</span>`;
+    }
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">😰 Beck Anksiyete Ölçeği</strong>${deltaHtml}
+      <div class="score-display" style="margin-top:8px">
+        <div class="score-circle" style="width:58px;height:58px;background:${color}20;border:2.5px solid ${color};color:${color}">
+          <span class="sc-num" style="font-size:1.2rem">${r.total}</span><span class="sc-lbl">/${r.max}</span>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="sbt"><div class="sbf" style="width:${pct}%;background:${color}"></div></div>
+          <div class="s-sev" style="color:${color};font-size:.8rem">${r.sev} Anksiyete</div>
+        </div>
+      </div></div>`;
+  }
+  // YSQ top schemas
+  if(s.scores.ysq){
+    const sc=s.scores.ysq.schemas;
+    const rows=sc.map(schema=>{
+      const pct=((schema.avg-1)/5*100).toFixed(0);
+      const lv=pct>66?'Yüksek':pct>33?'Orta':'Düşük';
+      const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+      let deltaHtml='';
+      if(prev?.scores?.ysq){
+        const ps=prev.scores.ysq.schemas.find(x=>x.name===schema.name);
+        if(ps){const d=schema.avg-ps.avg;const cls=d<0?'delta-up':d>0?'delta-down':'delta-neutral';const arr=d<0?'▼':d>0?'▲':'─';deltaHtml=`<span class="${cls}">${arr}${Math.abs(d).toFixed(1)}</span>`;}
+      }
+      return `<tr><td>${schema.name}</td><td>${schema.avg.toFixed(1)}</td>
+        <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${schema.color}"></div></div></td>
+        <td style="color:${lc};font-weight:600;font-size:.75rem">${lv}</td>
+        <td style="font-size:.75rem">${deltaHtml}</td></tr>`;
+    }).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🧩 Young Şema Ölçeği</strong>
+      <div style="font-size:.75rem;color:var(--mid-gray);margin:6px 0 10px">En yüksek 5: ${s.scores.ysq.top5.join(' • ')}</div>
+      <table class="s-table"><thead><tr><th>Şema</th><th>Ort.</th><th>Düzey</th><th>Değ.</th><th>Değişim</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+  // SMO top modes
+  if(s.scores.smo){
+    const modes=s.scores.smo.modes;
+    const rows=modes.map(mode=>{
+      const pct=((mode.avg-1)/5*100).toFixed(0);
+      const lv=pct>66?'Yüksek':pct>33?'Orta':'Düşük';
+      const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+      let deltaHtml='';
+      if(prev?.scores?.smo){
+        const pm=prev.scores.smo.modes.find(x=>x.name===mode.name);
+        if(pm){const d=mode.avg-pm.avg;const cls=d<0?'delta-up':d>0?'delta-down':'delta-neutral';const arr=d<0?'▼':d>0?'▲':'─';deltaHtml=`<span class="${cls}">${arr}${Math.abs(d).toFixed(1)}</span>`;}
+      }
+      return `<tr><td>${mode.name}</td><td>${mode.avg.toFixed(1)}</td>
+        <td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${mode.color}"></div></div></td>
+        <td style="color:${lc};font-weight:600;font-size:.75rem">${lv}</td>
+        <td style="font-size:.75rem">${deltaHtml}</td></tr>`;
+    }).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🔄 Şema Mod Ölçeği</strong>
+      <div style="font-size:.75rem;color:var(--mid-gray);margin:6px 0 10px">En baskın 5: ${s.scores.smo.top5.join(' • ')}</div>
+      <table class="s-table"><thead><tr><th>Mod</th><th>Ort.</th><th>Düzey</th><th>Değ.</th><th>Değişim</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+  // CTQ
+  if(s.scores.ctq){
+    const rows=s.scores.ctq.subs.map(sub=>{
+      const pct=((sub.avg-1)/4*100).toFixed(0);
+      const lv=sub.avg<=1.5?'Minimal':sub.avg<=2.5?'Hafif-Orta':sub.avg<=3.5?'Orta-Şiddetli':'Şiddetli';
+      const lc=sub.avg<=1.5?'#3A9A5A':sub.avg<=2.5?'#B07520':sub.avg<=3.5?'#C05020':'#B02020';
+      let deltaHtml='';
+      if(prev?.scores?.ctq){const ps=prev.scores.ctq.subs.find(x=>x.name===sub.name);if(ps){const d=sub.avg-ps.avg;const cls=d>0?'delta-down':d<0?'delta-up':'delta-neutral';const arr=d>0?'▲':d<0?'▼':'─';deltaHtml=`<span class="${cls}">${arr}${Math.abs(d).toFixed(1)}</span>`;}}
+      return `<tr><td>${sub.name}</td><td>${sub.sum}</td><td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${sub.color}"></div></div></td><td style="color:${lc};font-weight:600;font-size:.75rem">${lv}</td><td style="font-size:.75rem">${deltaHtml}</td></tr>`;
+    }).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🧒 Çocukluk Çağı Travma Ölçeği</strong>
+      <table class="s-table"><thead><tr><th>Alt Ölçek</th><th>Puan</th><th>Düzey</th><th>Değ.</th><th>Değişim</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+  // SCS
+  if(s.scores.scs){
+    const r=s.scores.scs;
+    const lc=r.lv==='Yüksek'?'#3A9A5A':r.lv==='Orta'?'#B07520':'#C05020';
+    let deltaHtml='';
+    if(prev?.scores?.scs){const d=r.total-prev.scores.scs.total;const cls=d>0?'delta-up':d<0?'delta-down':'delta-neutral';const arr=d>0?'▲':d<0?'▼':'─';deltaHtml=`<span class="${cls}" style="font-size:.78rem;margin-left:8px;">${arr} ${Math.abs(d).toFixed(2)}</span>`;}
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">🤍 Öz-Şefkat Ölçeği</strong>${deltaHtml}
+      <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+        <div class="score-circle" style="width:52px;height:52px;background:${lc}20;border:2px solid ${lc};color:${lc}"><span class="sc-num" style="font-size:1.1rem">${r.total}</span><span class="sc-lbl">/5</span></div>
+        <span style="color:${lc};font-weight:600;font-size:.85rem">${r.lv} Öz-Şefkat</span>
+      </div></div>`;
+  }
+  // RSE
+  if(s.scores.rse){
+    const r=s.scores.rse;
+    const lc=r.lv==='Yüksek'?'#3A9A5A':r.lv==='Orta'?'#B07520':'#C05020';
+    let deltaHtml='';
+    if(prev?.scores?.rse){const d=r.total-prev.scores.rse.total;const cls=d>0?'delta-up':d<0?'delta-down':'delta-neutral';const arr=d>0?'▲':d<0?'▼':'─';deltaHtml=`<span class="${cls}" style="font-size:.78rem;margin-left:8px;">${arr} ${Math.abs(d)}</span>`;}
+    body+=`<div style="margin-top:14px"><strong style="font-size:.82rem;">🪞 Rosenberg Öz-Saygı Ölçeği</strong>${deltaHtml}
+      <div style="margin-top:8px;display:flex;align-items:center;gap:12px">
+        <div class="score-circle" style="width:52px;height:52px;background:${lc}20;border:2px solid ${lc};color:${lc}"><span class="sc-num" style="font-size:1.1rem">${r.total}</span><span class="sc-lbl">/40</span></div>
+        <span style="color:${lc};font-weight:600;font-size:.85rem">${r.lv}</span>
+      </div></div>`;
+  }
+  // DERS
+  if(s.scores.ders){
+    const r=s.scores.ders;
+    const lc=r.lv==='Düşük'?'#3A9A5A':r.lv==='Orta'?'#B07520':'#C05020';
+    let deltaHtml='';
+    if(prev?.scores?.ders){const d=r.total-prev.scores.ders.total;const cls=d>0?'delta-down':d<0?'delta-up':'delta-neutral';const arr=d>0?'▲':d<0?'▼':'─';deltaHtml=`<span class="${cls}" style="font-size:.78rem;margin-left:8px;">${arr} ${Math.abs(d)}</span>`;}
+    const rows=r.subs.map(sub=>{const pct=((sub.avg-1)/4*100).toFixed(0);const lc2=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';return`<tr><td>${sub.name}</td><td>${sub.avg.toFixed(1)}</td><td><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${sub.color}"></div></div></td><td style="color:${lc2};font-weight:600;font-size:.75rem">${pct>66?'Yüksek':pct>33?'Orta':'Düşük'}</td></tr>`;}).join('');
+    body+=`<div style="margin-top:16px"><strong style="font-size:.82rem;">🌊 Duygu Düzenleme Güçlükleri Ölçeği</strong>${deltaHtml}
+      <div style="margin-top:6px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
+        <div class="score-circle" style="width:52px;height:52px;background:${lc}20;border:2px solid ${lc};color:${lc}"><span class="sc-num" style="font-size:1rem">${r.total}</span><span class="sc-lbl">/180</span></div>
+        <span style="color:${lc};font-weight:600;font-size:.85rem">${r.lv} Güçlük</span>
+      </div>
+      <table class="s-table"><thead><tr><th>Alt Ölçek</th><th>Ort.</th><th>Düzey</th><th>Değerlendirme</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  return `<div class="session-card">
+    <div class="session-header" onclick="toggleSession('sb_${s.id}',this)">
+      <div>
+        <div class="session-date">${s.date}${latestBadge}</div>
+        <div class="session-meta">${s.name}${s.age?' • '+s.age+' yaş':''}</div>
+      </div>
+      <div class="session-pills">${pills}</div>
+      <span class="session-toggle" id="st_${s.id}">▼ Göster</span>
+    </div>
+    <div class="session-body" id="sb_${s.id}">
+      ${body}
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-secondary" style="font-size:.78rem;padding:8px 14px;" onclick="deleteSession(${s.id})">🗑 Bu oturumu sil</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleSession(bodyId, headerEl) {
+  const body = document.getElementById(bodyId);
+  const toggle = headerEl.querySelector('.session-toggle');
+  if (!body) return;
+  const isOpen = body.classList.toggle('open');
+  toggle.textContent = isOpen ? '▲ Gizle' : '▼ Göster';
+}
+
+// ── COMPARE VIEW (BDI & BAI trend over time for a name) ──
+function showCompareView() {
+  const filter=(document.getElementById('historyFilterName')?.value||'').toLowerCase().trim();
+  const sessions=loadHistory();
+  const filtered=(filter?sessions.filter(s=>s.name&&s.name.toLowerCase().includes(filter)):sessions).slice().reverse(); // oldest first
+
+  if(filtered.length<2){
+    document.getElementById('compareSection').style.display='block';
+    document.getElementById('compareSection').innerHTML=`<div class="empty-state" style="padding:24px">
+      <p>Karşılaştırma için en az 2 oturum gereklidir. İsme göre filtrele alanını kullanarak belirli bir danışanın oturumlarını görüntüleyin.</p></div>`;
+    return;
+  }
+
+  let html=`<div class="compare-section"><h3>📈 Zaman İçindeki Değişim</h3>`;
+
+  // BDI trend
+  const bdiSessions=filtered.filter(s=>s.scores?.bdi);
+  if(bdiSessions.length>=2){
+    html+=`<div class="result-card" style="margin-bottom:14px"><h3 style="font-size:.95rem;margin-bottom:14px">😔 Beck Depresyon – Oturum Karşılaştırması</h3>
+      <table class="compare-table"><thead><tr><th>Tarih</th><th>Puan</th><th>Şiddet</th><th>Değişim</th></tr></thead><tbody>`;
+    bdiSessions.forEach((s,i)=>{
+      const r=s.scores.bdi; const color=r.sev==='Minimal'?'#3A9A5A':r.sev==='Hafif'?'#B07520':r.sev==='Orta'?'#C05020':'#B02020';
+      let delta='─';
+      if(i>0){const prev=bdiSessions[i-1].scores.bdi;const d=r.total-prev.total;const cls=d<0?'delta-up':d>0?'delta-down':'delta-neutral';delta=`<span class="${cls}">${d<0?'▼':d>0?'▲':'─'} ${Math.abs(d)}</span>`;}
+      html+=`<tr><td>${s.date}</td><td style="font-weight:700;color:${color}">${r.total}</td><td>${r.sev}</td><td>${delta}</td></tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  }
+
+  // BAI trend
+  const baiSessions=filtered.filter(s=>s.scores?.bai);
+  if(baiSessions.length>=2){
+    html+=`<div class="result-card" style="margin-bottom:14px"><h3 style="font-size:.95rem;margin-bottom:14px">😰 Beck Anksiyete – Oturum Karşılaştırması</h3>
+      <table class="compare-table"><thead><tr><th>Tarih</th><th>Puan</th><th>Şiddet</th><th>Değişim</th></tr></thead><tbody>`;
+    baiSessions.forEach((s,i)=>{
+      const r=s.scores.bai; const color=r.sev==='Minimal'?'#3A9A5A':r.sev==='Hafif'?'#B07520':r.sev==='Orta'?'#C05020':'#B02020';
+      let delta='─';
+      if(i>0){const prev=baiSessions[i-1].scores.bai;const d=r.total-prev.total;const cls=d<0?'delta-up':d>0?'delta-down':'delta-neutral';delta=`<span class="${cls}">${d<0?'▼':d>0?'▲':'─'} ${Math.abs(d)}</span>`;}
+      html+=`<tr><td>${s.date}</td><td style="font-weight:700;color:${color}">${r.total}</td><td>${r.sev}</td><td>${delta}</td></tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  }
+
+  // YSQ top-5 comparison
+  const ysqSessions=filtered.filter(s=>s.scores?.ysq);
+  if(ysqSessions.length>=2){
+    html+=`<div class="result-card" style="margin-bottom:14px"><h3 style="font-size:.95rem;margin-bottom:14px">🧩 Şema Ortalamaları – Oturum Karşılaştırması</h3>
+      <table class="compare-table"><thead><tr><th>Şema</th>${ysqSessions.map(s=>`<th>${s.date}</th>`).join('')}</tr></thead><tbody>`;
+    YSQ_SCHEMAS.forEach((schema,di)=>{
+      const cells=ysqSessions.map(s=>{
+        const sc=s.scores.ysq.schemas[di];
+        const pct=((sc.avg-1)/5*100);
+        const lc=pct>66?'#C05020':pct>33?'#B07520':'#3A9A5A';
+        return `<td style="color:${lc};font-weight:600">${sc.avg.toFixed(1)}</td>`;
+      }).join('');
+      html+=`<tr><td>${schema.name}</td>${cells}</tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  }
+
+  html+=`</div>`;
+  const sec=document.getElementById('compareSection');
+  sec.style.display='block';
+  sec.innerHTML=html;
+  sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function deleteSession(id){
+  if(!confirm('Bu oturumu silmek istediğinizden emin misiniz?')) return;
+  const sessions=loadHistory().filter(s=>s.id!==id);
+  saveHistory(sessions);
+  renderHistory();
+}
+
+function confirmClearHistory(){
+  if(!confirm('Tüm geçmiş oturumlar silinecektir. Emin misiniz?')) return;
+  saveHistory([]);
+  renderHistory();
+}
+
+// =====================================================================
+
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function showEl(id){ document.getElementById(id).classList.add('show'); }
+function hideEl(id){ document.getElementById(id).classList.remove('show'); }
+function mkEl(tag,cls){ const e=document.createElement(tag); e.className=cls; return e; }
+function printResults(){ window.print(); }
+
+function startOver(){
+  selectedInvs=[]; queue=[]; queueIdx=0; answers={}; clientInfo={}; completedInvs=[];
+  document.getElementById('progressWrap').style.display='none';
+  document.getElementById('progressFill').style.width='0%';
+  ['clientName','clientAge','clientEmail'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('clientDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('kvkkConsent').checked=false;
+  hideEl('kvkkError'); hideEl('startError');
+  document.querySelectorAll('.inventory-card').forEach(c=>c.classList.remove('selected'));
+  showScreen('screenWelcome'); window.scrollTo(0,0);
+}
+
+// Init date
+document.getElementById('clientDate').value=new Date().toISOString().split('T')[0];
+
+// =====================================================================
+// FIREBASE ENTEGRASYONU
+// =====================================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAsm8P4kvdy8mKVFCNLS00FH8ZgWlMTfw4",
+  authDomain: "envanter-2282b.firebaseapp.com",
+  projectId: "envanter-2282b",
+  storageBucket: "envanter-2282b.firebasestorage.app",
+  messagingSenderId: "443723584657",
+  appId: "1:443723584657:web:1e205520063fcb6ecd9b30",
+  measurementId: "G-0ZV9Z7WNGS"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+
+async function saveToFirebase(sessionData) {
+  try {
+    await addDoc(collection(db, "sonuclar"), {
+      ...sessionData,
+      kaydedilme: serverTimestamp()
+    });
+    console.log("Firebase'e kaydedildi.");
+  } catch(e) {
+    console.error("Firebase kayıt hatası:", e);
+  }
+}
+</script>
+</body>
+</html>
